@@ -4290,3 +4290,29 @@ switches from a different workflow with populated state. Existing payroll/dues
 controls remain in their applicable workflows. All 284 frontend tests and the
 production build, TypeScript and scoped ESLint passed after that correction.
 Its updated browser assertions await the next source-specific hosted run.
+
+### Local UAE/India pilot evidence comparison
+
+`scripts/validate_country_pilot.py` checks submitted manifest country/workflow
+scope against the existing catalogue, declared independent preparer/reviewer
+records, retained input/result/review SHA-256 hashes and exact JSON equality.
+It rejects path traversal, linked evidence roles, duplicate JSON keys, non-finite
+numbers, missing facts and bounded-file/population violations. It is read-only,
+does not execute workflows/providers and does not convert a match into statutory,
+professional or production qualification. Matching separate result files may
+legitimately have identical bytes; shared hard links cannot establish independent
+roles. The output omits client names, paths and result values.
+
+Both country folders now have expanded manifest and review templates. They remain
+explicitly incomplete and contain no real client files. See
+[the pilot instructions](../../pilot-data/README.md). Consent, authentic identity,
+independence and document meaning still require verification by authorized people.
+
+Thirty-two focused synthetic temporary-file cases passed, including actual CLI
+exit codes for UAE/India, mismatch/invalid cases, changed hashes, scope/date and
+identity checks, exact data types/order, hard links and per-file/total byte bounds.
+The final full backend suite passed 3,019 cases with five skips. The
+[focused receipt](../phase-12/pilot-validator-focused.xml) and
+[full unit receipt](../phase-12/pilot-validator-backend.xml) are retained; Ruff/format
+and script mypy passed. These tests do not add real-client qualification or change
+the 154 authored scenario catalogue.
