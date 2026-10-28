@@ -4276,3 +4276,17 @@ is defined but awaits hosted execution for this commit. See the retained
 The final full backend unit run passed 2,987 tests with five skipped (including
 23 context-contract cases). This is local synthetic/regression evidence, not
 independent professional or real-client qualification.
+
+### MSE browser evidence and workflow-specific controls
+
+All three hosted browser cases passed on f455227 in 24.2 seconds. Two MSE
+screenshots were downloaded from a SHA-verified artifact and visually inspected;
+[the receipt](../phase-12/msme-browser-f455227.json) pins the source and scope.
+These checks cover the parameter and supporting-context forms, not a browser
+MSE calculation. The screenshot review found unrelated payroll-arrears and
+tax-year guidance controls in the MSE form. The subsequent UI correction hides
+these and omits their payload fields for MSE timing, including when a user
+switches from a different workflow with populated state. Existing payroll/dues
+controls remain in their applicable workflows. All 284 frontend tests and the
+production build, TypeScript and scoped ESLint passed after that correction.
+Its updated browser assertions await the next source-specific hosted run.
