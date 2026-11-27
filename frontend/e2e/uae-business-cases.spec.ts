@@ -393,16 +393,22 @@ test("new lease allocation and break-even use approved deterministic inputs", as
       expect(result.rows[0].metrics.target_profit_units).toBe("30");
     }
     expect(result.rows[0].local_ml_mode).toBe("unavailable");
-    const retained=page.getByRole("heading",{name:"Retained engine result",exact:true}).locator("..");
+    const retained = page
+      .getByRole("heading", { name: "Retained engine result", exact: true })
+      .locator("..");
     await expect(retained.getByRole("status")).toContainText("CURRENT");
-    if(id===188){
-      await retained.getByText("Inspect results",{exact:true}).click();
-      await retained.getByText("Inspect rows",{exact:true}).click();
-      await retained.getByText("Inspect metrics",{exact:true}).click();
-      await expect(retained.getByText("break even units",{exact:true})).toBeVisible();
-      await expect(retained.getByText("25",{exact:true})).toBeVisible();
-      await expect(retained.getByText("30",{exact:true})).toBeVisible();
-      await retained.screenshot({path:"../docs/mr-auditor-business/evidence/screenshots/synthetic-200-retained-scenario.png"});
+    if (id === 188) {
+      await retained.getByText("Inspect results", { exact: true }).click();
+      await retained.getByText("Inspect rows", { exact: true }).click();
+      await retained.getByText("Inspect metrics", { exact: true }).click();
+      await expect(
+        retained.getByText("break even units", { exact: true }),
+      ).toBeVisible();
+      await expect(retained.getByText("25", { exact: true })).toBeVisible();
+      await expect(retained.getByText("30", { exact: true })).toBeVisible();
+      await retained.screenshot({
+        path: "../docs/mr-auditor-business/evidence/screenshots/synthetic-200-retained-scenario.png",
+      });
     }
   }
   await page.screenshot({
@@ -410,4 +416,197 @@ test("new lease allocation and break-even use approved deterministic inputs", as
     fullPage: true,
   });
   expect(errors).toEqual([]);
+});
+
+test("source mapping saves governed values and displays a provisional calculation", async ({
+  page,
+}) => {
+  await page.goto("/login");
+  await page.getByLabel("Email address").fill("admin@example.com");
+  await page
+    .getByLabel("Password", { exact: true })
+    .fill("test-strong-password-123");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL("**/dashboard");
+  await page.goto("/ai/uae-use-cases");
+  await page.getByLabel("AI engagement").selectOption(fixture.engagement_id);
+  await page
+    .getByRole("combobox", { name: "Business question", exact: true })
+    .selectOption("188");
+  const scope = page.getByRole("region", {
+    name: "Structured review schedule",
+  });
+  await scope
+    .getByRole("combobox", { name: "Applicable framework", exact: true })
+    .selectOption("AE_MAINLAND");
+  for (const [label, value] of Object.entries({
+    "Named jurisdiction or free zone": "Synthetic Dubai mainland",
+    "Period start": "2026-01-01",
+    "Period end": "2026-12-31",
+    "source locator": "Synthetic reviewed cost policy",
+    version: "SYN-BOUND-1",
+    "effective from": "2026-01-01",
+    "effective to": "2026-12-31",
+    "adoption assessment":
+      "Synthetic approved source mapping and cost assumptions",
+    "Unique reference": "SYN-BIND-BROWSER",
+    "scenario id": "SYN-SCENARIO",
+    "unit variable cost": "6",
+    "fixed cost": "100",
+    "target profit": "20",
+    "capacity units": "100",
+  }))
+    await scope.getByLabel(label, { exact: true }).fill(value);
+  await scope
+    .getByRole("combobox", { name: "source id", exact: true })
+    .selectOption(fixture.policy_source_id);
+  await scope
+    .getByRole("combobox", { name: "Row evidence", exact: true })
+    .selectOption(fixture.policy_source_id);
+  await scope
+    .getByRole("combobox", { name: "assumptions approved", exact: true })
+    .selectOption("true");
+  await scope
+    .getByRole("button", { name: "Map approved source values", exact: true })
+    .click();
+  await scope
+    .getByRole("combobox", { name: "Target row", exact: true })
+    .selectOption("SYN-BIND-BROWSER");
+  await scope
+    .getByRole("combobox", { name: "Target field", exact: true })
+    .selectOption("unit_price");
+  await scope
+    .getByRole("combobox", { name: "Approved source", exact: true })
+    .selectOption(fixture.policy_source_id);
+  await scope
+    .getByRole("combobox", { name: "Source field", exact: true })
+    .selectOption(JSON.stringify(["financial_tables", 0, "price"]));
+  await scope
+    .getByLabel("This field is a monetary amount", { exact: true })
+    .check();
+  await scope
+    .getByRole("button", { name: "Use approved value", exact: true })
+    .click();
+  await expect(scope.getByLabel("unit price", { exact: true })).toHaveValue(
+    "10",
+  );
+  await scope
+    .getByLabel("Assumptions, one per line")
+    .fill("Synthetic approved evidence; no forecast guarantee");
+  const pending = page.waitForResponse(
+    (r) =>
+      r.url().endsWith("/use-cases/188/actions") &&
+      r.request().method() === "POST",
+  );
+  await scope
+    .getByRole("button", {
+      name: "Save input paper for independent approval",
+      exact: true,
+    })
+    .click();
+  const response = await pending;
+  expect(response.status()).toBe(201);
+  const body = response.request().postDataJSON();
+  expect(body.payload.body.source_bindings[0].path).toEqual([
+    "financial_tables",
+    0,
+    "price",
+  ]);
+  expect(body.payload.body.advanced_input.rows[0].unit_price).toBe("10");
+  const preview = page.getByRole("complementary", {
+    name: "Provisional draft recalculation",
+  });
+  await expect(preview).toBeVisible();
+  await preview.screenshot({
+    path: "../docs/mr-auditor-business/evidence/screenshots/uae-gap-source-bound-draft.png",
+  });
+  await page
+    .getByRole("combobox", { name: "Business question", exact: true })
+    .selectOption("46");
+  await page
+    .getByLabel("Calendar assessment date", { exact: true })
+    .fill("2026-11-04");
+  const calendar = page.waitForResponse(
+    (r) =>
+      r.url().endsWith("/use-cases/46/actions") &&
+      r.request().method() === "POST",
+  );
+  await page
+    .getByRole("button", {
+      name: "Build authorized compliance calendar",
+      exact: true,
+    })
+    .click();
+  expect((await calendar).status()).toBe(201);
+});
+
+test("private AML onboarding creates a restricted draft outside generic workpapers", async ({
+  page,
+}) => {
+  await page.goto("/login");
+  await page.getByLabel("Email address").fill("admin@example.com");
+  await page
+    .getByLabel("Password", { exact: true })
+    .fill("test-strong-password-123");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL("**/dashboard");
+  await page.goto("/ai/uae-use-cases");
+  await page.getByLabel("AI engagement").selectOption(fixture.engagement_id);
+  await page
+    .getByRole("combobox", { name: "Business question", exact: true })
+    .selectOption("48");
+  const scope = page.getByRole("region", {
+    name: "Restricted UAE AML onboarding",
+  });
+  await expect(
+    scope.getByRole("heading", { name: "Private onboarding due diligence" }),
+  ).toBeVisible();
+  for (const [label, value] of Object.entries({
+    "Private reference": "SYN-PRIVATE-BROWSER",
+    "Private title": "Synthetic private AML facts",
+    "AML named jurisdiction": "Synthetic Dubai mainland",
+    "Private risk assessment":
+      "Synthetic private facts awaiting professional review",
+    "Private decision rationale":
+      "Synthetic escalation requiring designated reviewer",
+  }))
+    await scope.getByLabel(label, { exact: true }).fill(value);
+  await scope
+    .getByRole("combobox", {
+      name: "Designated independent reviewer",
+      exact: true,
+    })
+    .selectOption(fixture.reviewer_id);
+  await scope
+    .getByRole("combobox", { name: "AML jurisdiction framework", exact: true })
+    .selectOption("AE_MAINLAND");
+  await scope
+    .getByRole("combobox", { name: "Adopted onboarding policy", exact: true })
+    .selectOption(fixture.policy_source_id);
+  const saved = page.waitForResponse(
+    (r) =>
+      r.url().endsWith("/restricted-aml") && r.request().method() === "POST",
+  );
+  await scope
+    .getByRole("button", { name: "Create restricted draft", exact: true })
+    .click();
+  const response = await saved;
+  expect(response.status()).toBe(201);
+  const body = await response.json();
+  expect(body.status).toBe("DRAFT");
+  expect(body.client_acceptance_executed).toBe(false);
+  expect(body.facts.proposed_decision).toBe("unresolved");
+  await expect(scope.getByText(/Private case status: DRAFT/)).toBeVisible();
+  await scope
+    .getByRole("button", {
+      name: "Inspect private review history",
+      exact: true,
+    })
+    .click();
+  await expect(
+    scope.getByText("Inspect revisions", { exact: true }),
+  ).toBeVisible();
+  await scope.screenshot({
+    path: "../docs/mr-auditor-business/evidence/screenshots/uae-gap-private-onboarding.png",
+  });
 });

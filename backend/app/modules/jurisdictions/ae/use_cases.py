@@ -33,6 +33,23 @@ class UseCase(Strict):
 MANIFEST = json.loads(Path(__file__).with_name("use_cases.json").read_text(encoding="utf-8"))
 CASES = {row["id"]: UseCase.model_validate(row) for row in MANIFEST["items"]}
 
+
+def implementation_sha256():
+    """Shared action/code changes invalidate retained outputs across all 200 cases."""
+    import hashlib
+
+    root = Path(__file__).resolve().parent
+    paths = [
+        Path(__file__),
+        root / "rule_impact.py",
+        root / "source_bindings.py",
+        root / "compliance_calendar.py",
+        root / "advanced_lineage.py",
+        root.parents[1] / "enterprise_ai/business.py",
+    ]
+    return hashlib.sha256(b"\n".join(p.read_bytes() for p in paths)).hexdigest()
+
+
 ENGINE_TOOLS = {
     "E01": "uae.get_case_inputs",
     "E02": "documents.search",

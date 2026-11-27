@@ -69,7 +69,7 @@ engine_definitions = [
 
     ("E19", "Compliance readiness", "regulatory templates/checklists; tax-deadline records; supplied obligations"),
 
-    ("E20", "Engagement, approval and evidence", "audit_execution; lineage; immutable versions and source ACL inheritance"),
+    ("E20", "Engagement, approval and evidence", "audit_execution; jurisdictions.ae.restricted_aml; lineage; immutable versions, private cases and source ACL inheritance"),
 
     ("E21", "Controlled AI orchestration", "enterprise_ai.business; reviewed recipes; separate optional language gateway"),
 
@@ -140,11 +140,11 @@ for case in manifest["items"]:
 
                  "existing_capability": "; ".join(e["id"]+": "+e["implementation"] for e in engines if e["id"] in case["engines"]),
 
-                 "incremental_work": (spec(identifier)["name"]+"; fields: "+", ".join(f["name"] for f in spec(identifier)["fields"])) if identifier>=51 else "Existing 01–50 connected adapter",
+                 "incremental_work": (spec(identifier)["name"]+"; fields: "+", ".join(f["name"] for f in spec(identifier)["fields"])) if identifier>=51 else {46:"Unified GRC / CT / evidence-request calendar with source snapshots",48:"Restricted AML cases, private original files, independent review and immutable history"}.get(identifier,"Existing 01–50 connected adapter"),
 
-                 "missing_work": (spec(identifier)["limitation"] if identifier>=151 else case["limitations"]), "ui": "/ai/uae-use-cases (authorized engagement/entity/period context)",
+                 "missing_work": case["limitations"], "ui": "/ai/uae-use-cases (authorized engagement/entity/period context)",
 
-                 "api": f"GET /ai/engagements/{{eid}}/use-cases/{identifier}/inputs; POST /ai/command task={case['key']}; POST /ai/engagements/{{eid}}/use-cases/{identifier}/actions",
+                 "api": ("GET/POST /ai/engagements/{eid}/restricted-aml; PATCH /{case}; POST /{case}/actions; POST /{case}/files?version=; GET /{case}/history; GET /{case}/files/{file}/download" if identifier==48 else f"GET /ai/engagements/{{eid}}/use-cases/{identifier}/inputs; POST /ai/command task={case['key']}; POST /ai/engagements/{{eid}}/use-cases/{identifier}/actions"),
 
                  "engine": ", ".join(case["engines"]),
 
@@ -154,7 +154,8 @@ for case in manifest["items"]:
 
                  "evidence": "Versioned source receipts, hashes, context/catalogue receipts, retained engine ID; generated papers inherit source permissions",
 
-                 "tests": tests,
+                 "tests": tests + (["tests/unit/test_uae_gap_closure.py", "tests/qa_crud/test_uae_gap_closure.py"] if identifier>=51 or identifier in {46,48} else []),
+                 "shared_gap_controls": {"source_bindings": "approved-record field/value/version binding" if identifier>=51 else "existing native specialist source contract", "draft_preview": "51–200 eligible deterministic previews" if identifier>=51 else "existing specialist workflow", "cross_engagement_rule_scan": identifier==151, "unified_calendar": identifier==46, "off_market_initial_leaseback": identifier==168, "private_case_documents": identifier==48, "shared_code_freshness": "all 200 cases"},
 
                  "test_scope": ("Typed contract, calculation/checklist, approved-input HTTP execution for this case, idempotency and source-change propagation; independent numerical expectations cover selected computations. Browser coverage is cases 31, 52, 91, 112, 121, 167 and 188, not every sector/legal scenario." if identifier>=51 else "Original entries: scope/recipe/first read plus separately named specialist tests. Full specialist acceptance is not established."),
 
@@ -204,7 +205,7 @@ cells = [[f"{r['id']:02}. {r['title']}",r["completion_status"],r["ui"]+"; "+r["a
 
 body = ''.join('<tr>' + ''.join('<td>' + html.escape(str(value)) + '</td>' for value in row) + '</tr>' for row in cells)
 
-(DOCS / "capability-matrix.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Mr Auditor UAE business capability matrix</title><style>body{font:14px system-ui;margin:24px;color:#17212b}h1{font-size:24px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #d7dce2;vertical-align:top;text-align:left}th{background:#edf2f6;position:sticky;top:0}</style><h1>Mr Auditor · 200 UAE business workstreams</h1><p>Connected bounded implementations and existing-engine improvements. Schedules and engine adapters do not establish full financial/legal acceptance.</p><p>Cases 46, 48 and 49 remain blocked for their full requested scope; every case retains explicit limitations. Cases 51–200 have real approved-schedule HTTP execution checks. Full legal/sector acceptance is not established.</p><table><thead><tr>'+''.join('<th>'+html.escape(h)+'</th>' for h in headings)+'</tr></thead><tbody>'+body+'</tbody></table></html>', encoding='utf-8')
+(DOCS / "capability-matrix.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Mr Auditor UAE business capability matrix</title><style>body{font:14px system-ui;margin:24px;color:#17212b}h1{font-size:24px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #d7dce2;vertical-align:top;text-align:left}th{background:#edf2f6;position:sticky;top:0}</style><h1>Mr Auditor · 200 UAE business workstreams</h1><p>Connected bounded implementations and existing-engine improvements. Schedules and engine adapters do not establish full financial/legal acceptance.</p><p>Case 49 remains blocked for its full requested scope; every case retains explicit limitations. Cases 51–200 have real approved-schedule HTTP execution checks. Full legal/sector acceptance is not established.</p><table><thead><tr>'+''.join('<th>'+html.escape(h)+'</th>' for h in headings)+'</tr></thead><tbody>'+body+'</tbody></table></html>', encoding='utf-8')
 
 canvas = '''import {H1,H2,Text,Table,Stack,TextInput,useState} from 'cursor/canvas';
 
@@ -214,7 +215,7 @@ const engines=__ENGINES__;
 
 export default function UAECaseMatrix(){const [query,setQuery]=useState('');const visible=rows.filter(r=>r.join(' ').toLowerCase().includes(query.toLowerCase()));return <Stack style={{padding:24,gap:16}}>
 
-<H1>Mr Auditor: UAE business workstreams</H1><Text>200 connected case entries; existing calculation engines are reused. Full specialist acceptance is not established for all cases. Cases 46, 48 and 49 remain blocked for their full requested scope.</Text>
+<H1>Mr Auditor: UAE business workstreams</H1><Text>200 connected case entries; existing calculation engines are reused. Full specialist acceptance is not established for all cases. Case 49 remains blocked for its full requested scope.</Text>
 
 <Text tone="secondary" size="small">Source: current repository manifest and actual synthetic HTTP/browser receipts. Entry-path verification does not establish legal correctness or production readiness.</Text>
 
@@ -224,7 +225,7 @@ export default function UAECaseMatrix(){const [query,setQuery]=useState('');cons
 
 <H2>Connected engine responsibilities</H2><Table headers={['Engine','Responsibility','Repository services','Scope']} rows={engines} />
 
-<H2>Evidence and outstanding controls</H2><Text>Actual browser verification covers synthetic record ingestion, assistant collection, shared lease calculation, source inspection and an unposted workpaper. Permission inheritance prevents a general paper reader from gaining access to IFRS evidence. Current e-invoicing readiness requires MD197/2026 adoption review. Notification delivery and restricted AML case storage remain incomplete.</Text>
+<H2>Evidence and outstanding controls</H2><Text>Actual browser verification covers synthetic record ingestion, assistant collection, shared lease calculation, source inspection and an unposted workpaper. Permission inheritance prevents a general paper reader from gaining access to IFRS evidence. Current e-invoicing readiness requires operative-source adoption and provider qualification. Restricted AML case/document storage is implemented; external notification delivery remains unavailable.</Text>
 
 </Stack>}
 
@@ -241,3 +242,8 @@ from app.modules.jurisdictions.ae.advanced import Schedule, ROW_MODELS
 (DOCS / "engine-contracts-101-150.json").write_text(json.dumps({"version":"uae-business-contracts/3","transport":"Financial decimal strings; no binary floating-point inputs","schedule_schema":Schedule.model_json_schema(),"items":[{"id":i,"row_schema":ROW_MODELS[i].model_json_schema(),"approved_input_action":"advanced-review","draft_preview_mode":"deterministic_draft_preview; never approved","limitations":spec(i)["limitation"]} for i in range(101,151)]},indent=2),encoding="utf-8")
 
 (DOCS / "engine-contracts-151-200.json").write_text(json.dumps({"version":"uae-business-contracts/4","execution_modes":["trained_model","statistical_baseline","rules_baseline","diagnostic_mock","unavailable"],"schedule_schema":Schedule.model_json_schema(),"items":[{"id":i,"row_schema":ROW_MODELS[i].model_json_schema(),"approved_input_action":"advanced-review","limitations":spec(i)["limitation"]} for i in range(151,201)]},indent=2),encoding="utf-8")
+
+from app.modules.jurisdictions.ae.source_bindings import SourceBinding
+from app.modules.jurisdictions.ae.restricted_aml import AMLInput, AMLUpdate, AMLAction
+from app.modules.jurisdictions.ae.use_cases import implementation_sha256
+(DOCS / "shared-engine-contracts-v5.json").write_text(json.dumps({"version":"uae-shared-controls/5","database_migration":"0022","shared_implementation_sha256":implementation_sha256(),"source_binding_schema":SourceBinding.model_json_schema(),"private_aml_input":AMLInput.model_json_schema(),"private_aml_update":AMLUpdate.model_json_schema(),"private_aml_action":AMLAction.model_json_schema(),"source_binding_cases":list(range(51,201)),"case_controls":[{"id":c["id"],"status":c["completion_status"],"controls":c["shared_gap_controls"],"remaining":c["limitations"]} for c in rows]},indent=2),encoding="utf-8")

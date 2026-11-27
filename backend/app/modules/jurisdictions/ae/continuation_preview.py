@@ -11,14 +11,14 @@ from app.modules.intelligence.models import IntelligenceEvent
 async def refresh_draft(db, ctx, paper, request_id):
     body = paper.body.get("advanced_input") or {}
     identifier = body.get("use_case_id", 0)
-    if identifier < 101 or paper.status not in {"IN_PROGRESS", "REVISED", "REVIEW_NOTES"}:
+    if identifier < 51 or paper.status not in {"IN_PROGRESS", "REVISED", "REVIEW_NOTES"}:
         return
     from app.modules.audit_execution.access import engagement_permissions
     from app.modules.enterprise_ai.business import case_scope
     from app.modules.enterprise_ai.security import digest, serial, source
     from app.modules.intelligence.service import append
     from app.modules.jurisdictions.ae.advanced import Schedule, calculate, contract_sha256
-    from app.modules.jurisdictions.ae.use_cases import MANIFEST
+    from app.modules.jurisdictions.ae.use_cases import MANIFEST, implementation_sha256
     from app.modules.lineage.working_papers import require_current
 
     try:
@@ -36,7 +36,9 @@ async def refresh_draft(db, ctx, paper, request_id):
             if engine in case.engines:
                 await engagement_permissions(db, ctx, eng.id, permission)
         await require_current(db, ctx, paper)
-        data = Schedule.model_validate(body)
+        from app.modules.jurisdictions.ae.source_bindings import resolve
+        bound, _, binding_receipts = await resolve(db, ctx, eng.id, paper.body)
+        data = Schedule.model_validate(bound)
         from app.db.models.platform import FinancialPeriod
 
         period = await db.get(FinancialPeriod, eng.period_id) if eng.period_id else None
@@ -46,6 +48,7 @@ async def refresh_draft(db, ctx, paper, request_id):
         ):
             return
         refs = {
+            *(str(b["source_id"]) for b in paper.body.get("source_bindings", [])),
             str(data.policy.source_id),
             *(r["evidence_id"] for r in data.rows),
             *(str(v) for r in data.rows for k, v in r.items() if k.endswith("_source_id")),
@@ -91,6 +94,7 @@ async def refresh_draft(db, ctx, paper, request_id):
             "idempotency_key": key,
             "request_sha256": digest(body),
             "case_catalogue_sha256": digest(MANIFEST),
+            "shared_implementation_sha256": implementation_sha256(),
             "advanced_contract_sha256": contract_sha256(),
             "output": {
                 "results": serial(output),
@@ -98,6 +102,7 @@ async def refresh_draft(db, ctx, paper, request_id):
                 "input_version": paper.version,
                 "input_title": paper.title,
                 "provisional": True,
+                "source_bindings": binding_receipts,
                 "review_status": "UNVERIFIED",
                 "publication": "DRAFT_NOT_APPROVED_NOT_POSTED_NOT_SENT",
             },

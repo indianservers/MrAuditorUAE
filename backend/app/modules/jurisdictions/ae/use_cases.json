@@ -1,5 +1,5 @@
 {
-  "version": "mr-auditor-uae/4",
+  "version": "mr-auditor-uae/5",
   "country": "AE",
   "items": [
     {
@@ -1549,16 +1549,17 @@
         "owners"
       ],
       "input_kinds": [
+        "grc-obligation",
         "tax-deadline",
         "requests"
       ],
       "calculation": null,
       "workflow": "statutory-dues",
       "phase": 4,
-      "scope_status": "Blocked",
-      "completion_status": "Blocked",
+      "scope_status": "Partial",
+      "completion_status": "Implemented with limitations",
       "limitations": [
-        "Existing dues/deadline/source workflows connected; unified entity-obligation inference and preference-based notification delivery are not implemented."
+        "Unified authorized GRC, tax-deadline and evidence-request calendar with snapshot invalidation. Applicability and legal due dates require adopted reviewed evidence; existing GRC preferences govern in-app reminders. No external notification delivery."
       ],
       "legal_source_ids": []
     },
@@ -1619,12 +1620,15 @@
       "calculation": null,
       "workflow": "kyc-edd-review",
       "phase": 4,
-      "scope_status": "Blocked",
-      "completion_status": "Blocked",
+      "scope_status": "Partial",
+      "completion_status": "Implemented with limitations",
       "limitations": [
-        "Restricted reviewer permission is required; generic workpaper copying is blocked until a restricted AML case/document subsystem is qualified."
+        "Private onboarding cases and original attachments are stored separately from generic audit records and search. Access is limited to preparer and designated independent reviewer; clean evidence, current adopted policy, required facts and recorded review are enforced. External screening feeds, automatic legal applicability and regulatory reporting remain outside this workflow."
       ],
-      "legal_source_ids": []
+      "legal_source_ids": [
+        "AE-AML-OFFICIAL-CONTEXT-2026-11-04",
+        "ADGM-AML-CONTEXT-2026-11-04"
+      ]
     },
     {
       "id": 49,
@@ -1745,7 +1749,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Document facts support only a candidate disbursement; legal classification requires adopted rules.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "AE-VATP013"
@@ -1778,7 +1782,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Approved method inputs supplied by reviewer; annual method eligibility is not inferred.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "AE-VATGIT1-2025",
@@ -1813,7 +1817,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Applicable elapsed-period and notification conditions must be evidenced, not inferred.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -1845,7 +1849,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "VAT classification remains unresolved; retained cash is not automatically taxable revenue.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -1878,7 +1882,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No free-zone equivalence or automatic designated-zone exemption conclusion.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -1910,7 +1914,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Membership facts require authority evidence; no automatic correction posting.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -1943,7 +1947,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied line classifications and rates require professional adoption.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -1976,7 +1980,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Tuition and ancillary eligibility is reviewed per line; no institution accreditation lookup.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2012,7 +2016,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied levy amount must cite the establishment/emirate rule; no universal levy rate.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2046,7 +2050,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reverse charge and purity/product scope require reviewed legal classification.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2081,7 +2085,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Bounded per-unit schedule only; price-based excise and official product registration not implemented.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "AE-EXCISE-TIERS-2026"
@@ -2119,7 +2123,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Controlled reviewed imports; no automatic order ingestion or gateway certification.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2154,7 +2158,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No treaty/PE determination or automatic exemption election.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2188,7 +2192,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Per-source supplied attribution cap; no pooling/carryforward or treaty determination.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2222,7 +2226,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewer provides election adjustment; no unsupported transitional eligibility or market valuation.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2256,7 +2260,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Asset-level reviewed movements only; no election submission or automatic realization classification.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2290,7 +2294,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Condition checklist does not confer transparency or authority approval.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2324,7 +2328,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Threshold and exclusions supplied by an approved policy; no automatic residency/legal classification.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2358,7 +2362,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Allocation fractions must sum to one per entity package; transparency not automatically determined.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2392,7 +2396,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No legal deadline inferred and no deregistration submission.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2425,7 +2429,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewer supplies field mappings; no complete authority return-schema validation.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2458,7 +2462,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed sign convention uses liability-positive differences; no automatic asset/liability recognition judgment or offsetting.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2491,7 +2495,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No arm-length conclusion or licensed benchmarking lookup.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2525,7 +2529,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied contract rate only; no DEMPE/ownership legal conclusion.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2557,7 +2561,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Simple interest/fee schedule; no compound rate, market comparables or implicit-support valuation.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2591,7 +2595,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Cost-plus method only; VAT and tax effects are supplied reviewed assessments; output is unposted.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2626,7 +2630,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed joined candidates only; fuzzy global relationship discovery not implemented.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2660,7 +2664,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Per-segment allocation fractions must total one; adjustments supplied by reviewer, not market-derived.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2695,7 +2699,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Checks supplied roster only; no domestic-tax substitution or complete GloBE computation.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2728,7 +2732,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed transition inputs only; no autonomous GloBE rate/recapture interpretation.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2762,7 +2766,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Accounting implication is proposed from reviewed condition facts; professional classification required.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2798,7 +2802,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Tracks supplied dispatch evidence; this action never sends confirmations.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2831,7 +2835,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed matched population; no automatic complete search over unsupplied bank records.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2863,7 +2867,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Single reviewed expected-value scenario only; no legal advice or automatic recognition conclusion.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2897,7 +2901,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied covenant definitions; debt classification requires independent review of rights and dates.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2930,7 +2934,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Provisional PPA bridge; no independent valuations or automatic bargain-purchase recognition.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2964,7 +2968,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Book-value equity bridge only; alternative policies need specialist implementation.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -2997,7 +3001,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Level annual cash-flow model with terminal value only; not an independent valuation.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3031,7 +3035,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed movements; no automated IAS40 classification or external valuation assurance.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3067,7 +3071,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Proposed balances only; no retroactive posting or automatic refresh of every specialist schedule.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3101,7 +3105,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Per-line cumulative matching with supplied FX/tolerance; no automatic payment approval.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3133,7 +3137,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewer enters movements from count to reporting date; no physical existence assurance.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3167,7 +3171,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Balance and maturity exceptions; no live LC issuance or legal document compliance opinion.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3201,7 +3205,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Restricted cash, guarantees and commitments remain separate; no netting or bank instruction.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3235,7 +3239,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Flags reviewed linked rows; no fraud conclusion or cross-platform identity graph.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3268,7 +3272,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Tests supplied access exports only; no live entitlement removal or identity provider access.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3301,7 +3305,8 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Read-only XLSX static scanner detects broken references, formula differences, hidden numeric inputs, hardcode candidates and traversable cycles. No Excel evaluation, macro execution or complete dynamic/named/structured-reference traversal.",
-        "Manual inspection schedule remains available for reviewed findings; original evidence is preserved."
+        "Manual inspection schedule remains available for reviewed findings; original evidence is preserved.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3334,7 +3339,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied conflict candidates only; no whole-firm unauthorized data access or automatic clearance.",
-        "Approved manually prepared source-linked schedule; full source extraction and automatic specialist downstream recomputation are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3366,7 +3371,8 @@
       "scope_status": "Partial",
       "completion_status": "Implemented with limitations",
       "limitations": [
-        "Actual file and misstatement checklist plus supplied reporting-issue schedule; no automatic opinion selection, qualified professional signing or completeness assurance over unsupplied legal/disclosure evidence."
+        "Actual file and misstatement checklist plus supplied reporting-issue schedule; no automatic opinion selection, qualified professional signing or completeness assurance over unsupplied legal/disclosure evidence.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3400,7 +3406,8 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Actual authorized file-population check reuses existing completion and misstatement services, adds stale-paper checks and invalidates when records/policies change. No automatic seal, retention execution or report signing.",
-        "Structured count schedule remains available for external file-index observations."
+        "Structured count schedule remains available for external file-index observations.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3434,7 +3441,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Deadline verification and notice extraction are reviewed inputs; no authority dispatch or deadline inference.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "AE-FTA-RECONSIDERATION"
@@ -3470,7 +3477,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No authority account connection; signed movement convention is liabilities-positive.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3503,7 +3510,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Draft only; scope/eligibility and current authority procedure require professional adoption.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3537,7 +3544,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No legal grounds determination or submission; verified deadlines supplied, never guessed.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "AE-FTA-RECONSIDERATION"
@@ -3574,7 +3581,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Per-claim approved population only; no authority refund entitlement or live utilization ledger.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3607,7 +3614,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Enforces this adapter's readiness only; global mandate enforcement across external filing/connector actions remains unavailable.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3639,7 +3646,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No residence decision or prediction of authority acceptance; applicant-specific requirements are reviewer supplied.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "ADGM-LEGAL-FRAMEWORK"
@@ -3675,7 +3682,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No treaty rate/beneficial-owner conclusion; treaty jurisdictions and current article must be adopted explicitly.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3711,7 +3718,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Accounting capitalization and customs valuation remain distinct approved classifications; recoverable taxes excluded from supplied costs.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3746,7 +3753,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No customs guarantee cancellation or automatic deadline calculation.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -3779,7 +3786,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Shows both alternatives and the approved input treatment; no autonomous IFRS15 principal-agent decision.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS15-CONTRACT-CONTEXT"
@@ -3813,7 +3820,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Relative SSP method per supplied contract only; legal distinctness and recognition progress must be approved.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS15-CONTRACT-CONTEXT"
@@ -3847,7 +3854,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supports approved separate/prospective/cumulative alternatives; no automatic treatment election.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS15-CONTRACT-CONTEXT"
@@ -3882,7 +3889,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Single reviewed expected-value scenario; no unbounded automatic forecasts or constraint judgment.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS15-CONTRACT-CONTEXT"
@@ -3918,7 +3925,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Approved breakage only; VAT point/classification remains a separate verified workstream.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS15-CONTRACT-CONTEXT"
@@ -3955,7 +3962,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Flags proposed recognition exceptions; no delivery confirmation or automated legal control determination.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS15-CONTRACT-CONTEXT"
@@ -3991,7 +3998,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Assurance warranty expected-value model only; separate service obligations need revenue allocation, not provision blending.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS15-CONTRACT-CONTEXT"
@@ -4027,7 +4034,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Daily straight-line supplied service periods; complex modifications require separate case113 schedules.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS15-CONTRACT-CONTEXT"
@@ -4065,7 +4072,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No universal emirate/project escrow rule or bank release instruction.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4101,7 +4108,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed allocation fractions only; project-specific legal requirements must be adopted.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4133,7 +4140,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Solves a nonnegative periodic EIR for conventional positive cashflows only; no floating-rate, negative-yield or credit-impaired instrument model.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS9-SCHEDULE-CONTEXT"
@@ -4168,7 +4175,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No automatic derecognition decision; quantitative threshold supplied under adopted accounting policy.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS9-SCHEDULE-CONTEXT"
@@ -4203,7 +4210,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Component valuation is supplied; no autonomous debt/equity legal determination.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS9-SCHEDULE-CONTEXT"
@@ -4240,7 +4247,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Simple supplied deliverable FX-forward model; no live market data, option valuation or credit adjustments.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS9-SCHEDULE-CONTEXT"
@@ -4276,7 +4283,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Documentation exceptions only; no automatic hedge eligibility/effectiveness conclusion.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS9-SCHEDULE-CONTEXT"
@@ -4313,7 +4320,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reconciles supplied balances; classification remains reviewed rather than inferred from payment alone.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS9-SCHEDULE-CONTEXT"
@@ -4350,7 +4357,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No automatic derecognition; approved accounting assessment drives proposed asset bridge.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IFRS9-SCHEDULE-CONTEXT"
@@ -4386,7 +4393,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Valuations/vesting estimates supplied; no option-pricing or employee-by-employee forfeiture forecast.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4421,7 +4428,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Approved cost-matching scenario only; no authority confirmation or autonomous reasonable-assurance judgment.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4455,7 +4462,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Annual constant-rate schedule and reviewed estimate movement only; no legal restoration assessment.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4488,7 +4495,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Evidence-driven checklist; majority voting alone never determines control.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4521,7 +4528,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Approved equity-method inputs only; no automatic significant-influence/joint-control classification or unrecognized-loss model.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4552,7 +4559,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Without-loss-of-control equity bridge only; loss-of-control transactions are blocked for specialist case134 review.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4585,7 +4592,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Provisional reviewed disposal gain only; no independent valuation or automatic discontinued-operations decision.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4618,7 +4625,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Nonmonetary index restatement only; full IAS29 net-monetary gain/loss, entire statements and translation remain unsupported.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4650,7 +4657,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed adjustments only; no automated semantic policy comparison.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4685,7 +4692,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed movement classifications only; does not derive a complete cashflow from unsupplied consolidated ledgers.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4720,7 +4727,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Financial candidate cap only; no legal solvency/distributability opinion or dividend release.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "ADGM-LEGAL-FRAMEWORK"
@@ -4757,7 +4764,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Signed reviewed corporate-action bridge; no registry update or cash transfer.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "ADGM-LEGAL-FRAMEWORK"
@@ -4794,7 +4801,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed realization/settlement assumptions only; no legal liquidation procedure or automatic reporting-basis decision.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "ADGM-LEGAL-FRAMEWORK"
@@ -4830,7 +4837,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed client allocation only; no live trust-account safeguarding certification.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4863,7 +4870,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Produces an application hold recommendation; actual bank/payment release system must consume it to enforce external holds.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4897,7 +4904,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Exact supplied identities and bid comparisons only; explainable investigation indicators, never misconduct findings.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4930,7 +4937,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Exact duplicate receipt matching only; no inferred VAT disallowance or external receipt authentication.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -4964,7 +4971,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Authorized tokenized HR imports only; duplicate accounts are indicators, not ghost-employee conclusions.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5000,7 +5007,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied signed control totals only; no live ERP migration execution or proof of omitted unsupplied populations.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5034,7 +5041,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewer-supplied report facts; no authentication of assurance provider or automatic reliance conclusion.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5068,7 +5075,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Draft representation matters only; no sending, signing or automatic assertion sufficiency conclusion.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5103,7 +5110,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Gross and net amounts both retained; projections require documented support; no automatic audit opinion.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5137,7 +5144,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Release-blocker assessment only; existing qualified report-release controls remain authoritative.",
-        "Approved supplied inputs; automatic correspondence/contract extraction, completeness of external populations and live authority integration are not asserted."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IAASB-ISA220-REVISED"
@@ -5173,8 +5180,8 @@
       "scope_status": "Partial",
       "completion_status": "Implemented with limitations",
       "limitations": [
-        "Scoped supplied impact assessment; actual dependency scan is engagement-bounded, not an automatic firm-wide legal opinion.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Scans up to 30 explicitly selected authorized UAE engagements; matches exact native rule versions or identical reviewed source content and reauthorizes each retained affected item. No fuzzy legal equivalence or automatic rule adoption.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "MOF-CT-OFFICIAL-CONTEXT"
@@ -5211,7 +5218,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed expected-value scenario only; no automatic tax acceptance probability or IFRIC23 accounting method selection.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "MOF-CT-OFFICIAL-CONTEXT"
@@ -5247,7 +5254,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Exact supplied codes only; a mismatch is a specialist review indicator, never an unlawfulness conclusion.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "MOF-CT-OFFICIAL-CONTEXT"
@@ -5284,7 +5291,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Checks supplied period continuity/overlap and approvals; does not edit statutory calendars or infer authority permission.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "MOF-CT-OFFICIAL-CONTEXT"
@@ -5321,7 +5328,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Status is supplied evidence, not government acceptance; no automatic election submission or revocation.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "FTA-FREEZONE-CONTEXT-151-200",
@@ -5361,7 +5368,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Evidence/cost reconciliation only; no automatic adequate-substance or QFZP conclusion.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "FTA-FREEZONE-CONTEXT-151-200",
@@ -5397,7 +5404,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No registry lookup or automatic qualifying-income determination.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "FTA-FREEZONE-CONTEXT-151-200",
@@ -5436,7 +5443,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Per-supplied tax bucket only; no assumption that credits transfer between taxes or authority utilization ledger.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "MOF-CT-OFFICIAL-CONTEXT"
@@ -5471,7 +5478,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Creates a governed index/draft pack, not a new external sharing room or government disclosure.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "MOF-CT-OFFICIAL-CONTEXT"
@@ -5511,7 +5518,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Differences are shown separately; equality is not presumed and no legal treatment is inferred.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "MOF-CT-OFFICIAL-CONTEXT"
@@ -5547,7 +5554,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed weighted-expenditure inputs and simple day-count rate only; no automatic qualifying-asset judgment.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IAS23-CONTEXT-151-200"
@@ -5582,7 +5589,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Proposed transfer only; ready-for-use and depreciation dates require approved evidence.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5615,7 +5622,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Straight-line component model only; estimate revisions and replacement classification remain reviewed.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5649,7 +5656,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Eligibility is an approved input, not inferred from project labels or developer time records.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IAS38-CLOUD-CONTEXT"
@@ -5685,7 +5692,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Approved allocation fractions only; no automatic IAS38/cloud contract classification.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "IAS38-CLOUD-CONTEXT"
@@ -5721,7 +5728,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Condition indicators only; no lease schedule is produced before a separate approved identification judgment.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5754,7 +5761,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Relative-price allocation with conserved totals; practical expedients and component judgments are approved inputs.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5787,8 +5794,8 @@
       "scope_status": "Partial",
       "completion_status": "Implemented with limitations",
       "limitations": [
-        "At-market retained-rights model only; off-market adjustments and full IFRS16 subsequent measurement require specialist extension.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Initial retained-rights calculation supports reviewed fair-value-based prepayment and excess-financing adjustments. Variable payments, alternative valuation bases and subsequent measurement require a separately qualified method.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5823,7 +5830,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Simple approved periodic finance/operating alternatives; no manufacturer/dealer lessor model or implicit-rate valuation.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5857,7 +5864,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Lower-of measurement candidate only after supplied approved classification; no automatic eligibility determination.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5892,7 +5899,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed matched shipments only; advances remain separate from revenue and costs.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5928,7 +5935,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied booking joins only; no airline settlement connection or automatic gross/net revenue classification.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5963,7 +5970,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Rejections are separate follow-up items; no claim approval prediction or live insurer portal.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -5999,7 +6006,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Authorized pseudonymous student control rows only; no student-system connection or automatic fee/tax policy.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6035,7 +6042,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Recipe/stock arithmetic is rules_baseline, not trained anomaly inference; unsupplied stock movements remain a limitation.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6070,7 +6077,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed batch costs only; no automatic ERP costing run or full equivalent-unit model.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6104,7 +6111,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed quantities and deductions only; no independent laboratory or weighbridge authentication.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6138,7 +6145,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Deterministic variance ranking against supplied contextual baselines; not a trained model or misconduct finding.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6173,7 +6180,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed attributable expenses; capitalization/deferral of mobilization requires a separate approved policy.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6209,7 +6216,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Separates losses from supplied approved recovery; no netting, insurer acceptance claim or autonomous contingent-asset judgment.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6244,7 +6251,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Reviewed bucket forecast only; no guaranteed cash outcome or automatic collector/payment scheduling.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6279,7 +6286,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "No guaranteed cash savings; accounting estimates are kept separate from operational actions.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6312,7 +6319,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Rule-based hold recommendation only; no actual order release and no substitution of ML scores for approval.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6348,7 +6355,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Two-factor price/volume bridge; unsupported mix/timing/labor attribution remains an explicit residual.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6381,7 +6388,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied movement bridge only; no automatic cashflow classification or profit-quality opinion.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6416,7 +6423,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Allocation-sensitive ranking only; no claim that allocated margins are independently verified segment results.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6450,7 +6457,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied normalized unit prices only; concentration and price indicators are rules, not trained inference.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6485,7 +6492,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Transparent scenario arithmetic, not a forecast; nonpositive contribution is reported as no finite break-even.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6518,7 +6525,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Simple contractual interest scenario only; no recommendation execution, reinvestment or bank instruction.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6553,7 +6560,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Approved supplied DAG blocks actual completion; no discovery of unsupplied ERP close tasks.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6586,7 +6593,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Numeric/date/name-mapping checks only; semantic legal translation requires a qualified reviewer.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6619,7 +6626,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Hash/reference indicators only; no definitive forgery/authenticity conclusion or forensic signature validation.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6652,7 +6659,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Support counts never establish sufficiency; conclusion remains human judgment.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6684,7 +6691,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Management completion is not treated as verified remediation; no automatic closure of the original finding.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6719,7 +6726,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Provided coverage universe only; risk ordering is rules_baseline and never trained inference by default.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6752,7 +6759,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Supplied coordination status only; no automatic professional reliance conclusion or external messaging.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6788,7 +6795,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Auditor review workflow only; no independent competence certification or valuation assurance.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6824,7 +6831,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Factual draft only; audit opinion and assurance conclusions are explicitly prohibited in the generated conclusion.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": [
         "ISRS4400-CONTEXT"
@@ -6863,7 +6870,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Engagement-specific financial diligence definitions only; no investment recommendation or unsupported normalized-earnings assurance.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     },
@@ -6899,7 +6906,7 @@
       "completion_status": "Implemented with limitations",
       "limitations": [
         "Draft variation proposal and approval/billing reconciliation only; no client communication or automatic fee entitlement.",
-        "Supplied reviewed sources only; external completeness, automatic extraction and fully qualified professional acceptance are not established."
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
       ],
       "legal_source_ids": []
     }

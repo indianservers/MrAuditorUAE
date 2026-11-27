@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-24T23:13:28.099040+00:00",
+  "generated_at": "2026-11-04T06:44:07.080356+00:00",
   "runs": [
     {
       "file": "advanced-engine-results.xml",
@@ -107,6 +107,34 @@
       "skipped": 0
     },
     {
+      "file": "gap-closure-integration-results.xml",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "gap-closure-new-integration-results.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "gap-closure-ui-results.xml",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "gap-closure-unit-results.xml",
+      "tests": 264,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
       "file": "integration-results.xml",
       "tests": 29,
       "failures": 0,
@@ -123,9 +151,9 @@
   ],
   "overlap_warning": "Test runs overlap; counts must not be added as unique coverage",
   "browser": {
-    "startTime": "2026-10-24T23:09:36.910Z",
-    "duration": 36132.757999999994,
-    "expected": 4,
+    "startTime": "2026-11-04T06:21:41.393Z",
+    "duration": 64688.822,
+    "expected": 6,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

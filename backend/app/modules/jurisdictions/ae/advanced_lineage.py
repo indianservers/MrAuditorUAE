@@ -95,11 +95,17 @@ async def source_changed(db, ctx, changed, request_id):
                 reason="SOURCE_CHANGED_REASSESS_AND_REAPPROVE",
                 delivery="IN_APP_CASE_INBOX",
                 previous_approved_version_preserved=True,
-                automatic_source_value_replacement=False,
+                approved_value_replacement=False,
+                automatic_draft_refresh_policy="DECLARED_BINDINGS_WITH_CURRENT_APPROVED_SOURCES_ONLY",
             ),
             [],
             request_id,
         )
+
+    if changed.status in {"APPROVED", "LOCKED"}:
+        from app.modules.jurisdictions.ae.source_bindings import refresh_eligible_draft
+        for paper in targets:
+            await refresh_eligible_draft(db, ctx, paper, request_id)
 
 
 async def inbox(db, ctx, eid, case_id):

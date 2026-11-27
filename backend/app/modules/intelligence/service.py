@@ -102,6 +102,9 @@ async def event(db, ctx, eid, identifier, require_current=False, auth_seen=None)
         from app.modules.enterprise_ai.business import case_scope
 
         await case_scope(db, ctx, eid, obj.body["use_case_id"])
+        if obj.body.get("action") == "firm-rule-impact":
+            from app.modules.jurisdictions.ae.rule_impact import authorize_snapshot
+            await authorize_snapshot(db, ctx, obj.body["output"])
         for dependency in obj.dependencies:
             if dependency["type"] == "record":
                 await audit.get_record(db, ctx, eid, uuid.UUID(dependency["id"]), lock=False)
@@ -364,8 +367,10 @@ async def current(db, ctx, obj, visited=None):
         return False  # Retained role-unassessed approvals cannot feed new workpapers or actions.
     if getattr(obj, "kind", None) == "business-action":
         from app.modules.enterprise_ai.security import digest
-        from app.modules.jurisdictions.ae.use_cases import MANIFEST
+        from app.modules.jurisdictions.ae.use_cases import MANIFEST, implementation_sha256
 
+        if obj.body.get("shared_implementation_sha256") != implementation_sha256():
+            return False
         if obj.body.get("case_catalogue_sha256") != digest(MANIFEST):
             return False
         if obj.body.get("use_case_id", 0) >= 51:
@@ -380,6 +385,14 @@ async def current(db, ctx, obj, visited=None):
                 digest(await corpus(db, ctx, obj.engagement_id))
                 != obj.body["output"]["population_sha256"]
             ):
+                return False
+        if obj.body.get("action") == "compliance-calendar":
+            from app.modules.jurisdictions.ae.compliance_calendar import fingerprint as calendar_fingerprint
+            if await calendar_fingerprint(db,ctx,obj.engagement_id) != obj.body["output"]["population_sha256"]:
+                return False
+        if obj.body.get("action") == "firm-rule-impact":
+            from app.modules.jurisdictions.ae.rule_impact import firm_population
+            if digest(await firm_population(db,ctx,obj.body["output"]["engagement_ids"])) != obj.body["output"]["population_sha256"]:
                 return False
         if obj.body.get("action") == "rule-impact":
             from app.modules.jurisdictions.ae.rule_impact import fingerprint as impact_fingerprint

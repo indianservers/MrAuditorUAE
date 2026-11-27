@@ -29,7 +29,9 @@ async def baseline(db, tenant):
             for nested in value:
                 collect(nested)
 
-    for model in (ImportFile, EvidenceVersion, RuleSourceDocument):
+    from app.modules.jurisdictions.ae.restricted_aml import AMLFile
+
+    for model in (ImportFile, EvidenceVersion, RuleSourceDocument, AMLFile):
         rows = (
             await db.execute(
                 select(model.object_key, model.object_version, model.size).where(

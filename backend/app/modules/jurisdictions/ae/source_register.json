@@ -1,5 +1,5 @@
 {
-  "version": "uae-business-source-review/4",
+  "version": "uae-business-source-review/5",
   "retrieved_on_local_date": "2026-10-25",
   "items": [
     {
@@ -383,6 +383,63 @@
       "reviewer_status": "CONSULTED_NOT_AUTOMATICALLY_ADOPTED",
       "rule_version": "review-2026-10-25",
       "adoption_requirement": "Verify exact operative version and effective period with independently approved engagement source; named mainland/free-zone/DIFC/ADGM framework required."
+    },
+    {
+      "id": "IFRS16-INITIAL-SALE-LEASEBACK",
+      "title": "IFRS 16 paragraphs 99–102: sale-and-leaseback initial measurement",
+      "authority": "IFRS Foundation",
+      "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-16-leases.pdf?bypass=on",
+      "source_type": "accounting_requirement",
+      "retrieved_on": "2026-11-04",
+      "effective_from": null,
+      "reviewer_status": "CONSULTED_NOT_AUTOMATICALLY_ADOPTED",
+      "use_cases": [
+        168
+      ],
+      "provision": "Below-market prepayments and above-market financing; initial fair-value method only. This edition does not qualify subsequent measurement under later amendments."
+    },
+    {
+      "id": "AE-EINVOICE-INDEX-2026-11-04",
+      "title": "MoF eInvoicing legislative index: MD197/2026, MD168/2026 and CD173/2026",
+      "authority": "UAE Ministry of Finance",
+      "url": "https://mof.gov.ae/en/about-us/initiatives/einvoicing/",
+      "source_type": "official_legislative_index",
+      "retrieved_on": "2026-11-04",
+      "effective_from": null,
+      "reviewer_status": "INDEX_VERIFIED_OPERATIVE_TEXT_ADOPTION_REQUIRED",
+      "use_cases": [
+        49,
+        151
+      ],
+      "provision": "Current official index lists scope, accreditation and penalties amendments. No effective date, threshold or operative rule is adopted from an index heading."
+    },
+    {
+      "id": "AE-AML-OFFICIAL-CONTEXT-2026-11-04",
+      "title": "Combatting money laundering: official UAE Government context",
+      "authority": "UAE Government",
+      "url": "https://u.ae/en/information-and-services/business/combatting-money-laundering",
+      "source_type": "official_guidance",
+      "retrieved_on": "2026-11-04",
+      "effective_from": null,
+      "reviewer_status": "CONSULTED_NOT_AUTOMATICALLY_ADOPTED",
+      "use_cases": [
+        48
+      ],
+      "provision": "Official context identifies the updated federal framework; exact operative provisions and entity/firm applicability require independently adopted evidence."
+    },
+    {
+      "id": "ADGM-AML-CONTEXT-2026-11-04",
+      "title": "ADGM AML/CFT Regulatory Framework",
+      "authority": "ADGM",
+      "url": "https://www.adgm.com/operating-in-adgm/financial-and-cyber-crime-prevention/aml",
+      "source_type": "official_guidance",
+      "retrieved_on": "2026-11-04",
+      "effective_from": null,
+      "reviewer_status": "CONSULTED_NOT_AUTOMATICALLY_ADOPTED",
+      "use_cases": [
+        48
+      ],
+      "provision": "ADGM framework is a distinct reviewed scope; federal/mainland rules are not silently substituted."
     }
   ],
   "existing_registers": [

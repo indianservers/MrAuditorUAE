@@ -1,0 +1,63 @@
+{
+  "version": "uae-gap-closure/5",
+  "review_date": "2026-11-04",
+  "catalogue_cases": 200,
+  "all_case_specific_gaps_closed": false,
+  "shared_controls_implemented": [
+    "Approved-record typed field bindings for 51\u2013200",
+    "Automatic refresh of eligible bound drafts and preserved approved versions",
+    "Shared-code freshness receipts across 01\u2013200",
+    "Authorized multi-engagement legal impact snapshots",
+    "Unified GRC / CT / evidence-request calendar",
+    "Private AML case and original-document storage with independent review",
+    "Initial fair-value-based off-market sale/leaseback adjustments"
+  ],
+  "database": {
+    "migration": "0022",
+    "applied_to": "Owned disposable verification database only",
+    "required_before_deployment": true
+  },
+  "full_scope_blocked_cases": [
+    49
+  ],
+  "runs": {
+    "gap-closure-unit-results.xml": {
+      "tests": 264,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "gap-closure-integration-results.xml": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "gap-closure-new-integration-results.xml": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "gap-closure-ui-results.xml": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "browser": {
+    "startTime": "2026-11-04T06:21:41.393Z",
+    "duration": 64688.822,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "static_checks": {
+    "mypy": "24 source files passed",
+    "production_frontend_build": "passed",
+    "canvas_typecheck": "passed"
+  },
+  "scope_note": "Synthetic bounded verification; suites overlap. Remaining specialist methods, operative legal adoption, live providers and professional/operational qualification are recorded per case."
+}

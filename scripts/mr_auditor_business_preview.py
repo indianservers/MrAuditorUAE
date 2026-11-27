@@ -35,7 +35,7 @@ async def main():
                     pid=await db.scalar(select(Permission.id).where(Permission.code==code))
                     existing=await db.scalar(select(RolePermission.role_id).where(RolePermission.role_id==uuid.UUID(actor[2]),RolePermission.permission_id==pid))
                     if not existing: db.add(RolePermission(role_id=uuid.UUID(actor[2]),permission_id=pid))
-        proof=await create(client,h,base,"working-papers",{"folder":"SYNTHETIC", "sections":[{"heading":"Source","text":"SYNTHETIC independently approved allocation method/population"}],"conclusion":"Synthetic test evidence only"})
+        proof=await create(client,h,base,"working-papers",{"folder":"SYNTHETIC", "sections":[{"heading":"Source","text":"SYNTHETIC independently approved allocation method/population"}],"conclusion":"Synthetic test evidence only", "financial_tables":[{"price":"10"}]})
         proof=await approve(client,h,reviewer[0],base,proof)
         proof=await action(client,partner[0],base,proof,"approve")
         advanced_ids={}
@@ -56,7 +56,7 @@ async def main():
         target = ROOT / ".local-runtime/mr-auditor-business/fixture.json"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps({"tenant_id": h["X-Tenant-ID"], "engagement_id": eid,
-            "lease_id": lease["id"], "advanced_ids":advanced_ids, "policy_source_id":proof["id"], "synthetic": True}, indent=2))
+            "lease_id": lease["id"], "advanced_ids":advanced_ids, "policy_source_id":proof["id"], "reviewer_id":reviewer[3], "synthetic": True}, indent=2))
         print(json.dumps({"seeded": True, "synthetic": True, "engagement_id": eid}))
     finally:
         await fixture.aclose()

@@ -1,0 +1,3842 @@
+{
+  "version": "uae-shared-controls/5",
+  "database_migration": "0022",
+  "shared_implementation_sha256": "0a0a7d17c497d05dc1aee5bd47b4a5ba5558fd56137aa8cb8f2433d3144fbf45",
+  "source_binding_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "row_reference": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "title": "Row Reference",
+        "type": "string"
+      },
+      "field": {
+        "maxLength": 100,
+        "minLength": 1,
+        "title": "Field",
+        "type": "string"
+      },
+      "source_id": {
+        "format": "uuid",
+        "title": "Source Id",
+        "type": "string"
+      },
+      "source_version": {
+        "minimum": 1,
+        "title": "Source Version",
+        "type": "integer"
+      },
+      "path": {
+        "items": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "minimum": 0,
+              "type": "integer"
+            }
+          ]
+        },
+        "maxItems": 12,
+        "minItems": 1,
+        "title": "Path",
+        "type": "array"
+      },
+      "currency": {
+        "anyOf": [
+          {
+            "pattern": "^[A-Z]{3}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Currency"
+      }
+    },
+    "required": [
+      "row_reference",
+      "field",
+      "source_id",
+      "source_version",
+      "path"
+    ],
+    "title": "SourceBinding",
+    "type": "object"
+  },
+  "private_aml_input": {
+    "$defs": {
+      "AMLFacts": {
+        "additionalProperties": false,
+        "properties": {
+          "framework": {
+            "enum": [
+              "AE_MAINLAND",
+              "DIFC",
+              "ADGM",
+              "FREE_ZONE_SPECIFIC"
+            ],
+            "title": "Framework",
+            "type": "string"
+          },
+          "jurisdiction_name": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Jurisdiction Name",
+            "type": "string"
+          },
+          "policy_source_id": {
+            "format": "uuid",
+            "title": "Policy Source Id",
+            "type": "string"
+          },
+          "applicability": {
+            "enum": [
+              "assessed_applicable",
+              "assessed_not_applicable",
+              "unresolved"
+            ],
+            "title": "Applicability",
+            "type": "string"
+          },
+          "identification_reviewed": {
+            "title": "Identification Reviewed",
+            "type": "boolean"
+          },
+          "ownership_reviewed": {
+            "title": "Ownership Reviewed",
+            "type": "boolean"
+          },
+          "screening_reviewed": {
+            "title": "Screening Reviewed",
+            "type": "boolean"
+          },
+          "risk_assessment": {
+            "maxLength": 6000,
+            "minLength": 10,
+            "title": "Risk Assessment",
+            "type": "string"
+          },
+          "proposed_decision": {
+            "enum": [
+              "accept",
+              "decline",
+              "escalate",
+              "unresolved"
+            ],
+            "title": "Proposed Decision",
+            "type": "string"
+          },
+          "rationale": {
+            "maxLength": 6000,
+            "minLength": 10,
+            "title": "Rationale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "framework",
+          "jurisdiction_name",
+          "policy_source_id",
+          "applicability",
+          "identification_reviewed",
+          "ownership_reviewed",
+          "screening_reviewed",
+          "risk_assessment",
+          "proposed_decision",
+          "rationale"
+        ],
+        "title": "AMLFacts",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "reference": {
+        "maxLength": 100,
+        "minLength": 1,
+        "title": "Reference",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 300,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "reviewer_id": {
+        "format": "uuid",
+        "title": "Reviewer Id",
+        "type": "string"
+      },
+      "facts": {
+        "$ref": "#/$defs/AMLFacts"
+      },
+      "idempotency_key": {
+        "maxLength": 100,
+        "minLength": 8,
+        "title": "Idempotency Key",
+        "type": "string"
+      }
+    },
+    "required": [
+      "reference",
+      "title",
+      "reviewer_id",
+      "facts",
+      "idempotency_key"
+    ],
+    "title": "AMLInput",
+    "type": "object"
+  },
+  "private_aml_update": {
+    "$defs": {
+      "AMLFacts": {
+        "additionalProperties": false,
+        "properties": {
+          "framework": {
+            "enum": [
+              "AE_MAINLAND",
+              "DIFC",
+              "ADGM",
+              "FREE_ZONE_SPECIFIC"
+            ],
+            "title": "Framework",
+            "type": "string"
+          },
+          "jurisdiction_name": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Jurisdiction Name",
+            "type": "string"
+          },
+          "policy_source_id": {
+            "format": "uuid",
+            "title": "Policy Source Id",
+            "type": "string"
+          },
+          "applicability": {
+            "enum": [
+              "assessed_applicable",
+              "assessed_not_applicable",
+              "unresolved"
+            ],
+            "title": "Applicability",
+            "type": "string"
+          },
+          "identification_reviewed": {
+            "title": "Identification Reviewed",
+            "type": "boolean"
+          },
+          "ownership_reviewed": {
+            "title": "Ownership Reviewed",
+            "type": "boolean"
+          },
+          "screening_reviewed": {
+            "title": "Screening Reviewed",
+            "type": "boolean"
+          },
+          "risk_assessment": {
+            "maxLength": 6000,
+            "minLength": 10,
+            "title": "Risk Assessment",
+            "type": "string"
+          },
+          "proposed_decision": {
+            "enum": [
+              "accept",
+              "decline",
+              "escalate",
+              "unresolved"
+            ],
+            "title": "Proposed Decision",
+            "type": "string"
+          },
+          "rationale": {
+            "maxLength": 6000,
+            "minLength": 10,
+            "title": "Rationale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "framework",
+          "jurisdiction_name",
+          "policy_source_id",
+          "applicability",
+          "identification_reviewed",
+          "ownership_reviewed",
+          "screening_reviewed",
+          "risk_assessment",
+          "proposed_decision",
+          "rationale"
+        ],
+        "title": "AMLFacts",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "version": {
+        "minimum": 1,
+        "title": "Version",
+        "type": "integer"
+      },
+      "facts": {
+        "$ref": "#/$defs/AMLFacts"
+      }
+    },
+    "required": [
+      "version",
+      "facts"
+    ],
+    "title": "AMLUpdate",
+    "type": "object"
+  },
+  "private_aml_action": {
+    "additionalProperties": false,
+    "properties": {
+      "version": {
+        "minimum": 1,
+        "title": "Version",
+        "type": "integer"
+      },
+      "action": {
+        "enum": [
+          "submit",
+          "approve",
+          "return",
+          "reopen",
+          "reject"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "comments": {
+        "maxLength": 4000,
+        "minLength": 10,
+        "title": "Comments",
+        "type": "string"
+      }
+    },
+    "required": [
+      "version",
+      "action",
+      "comments"
+    ],
+    "title": "AMLAction",
+    "type": "object"
+  },
+  "source_binding_cases": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200
+  ],
+  "case_controls": [
+    {
+      "id": 1,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed AED ledger-net lines only; no residence/exception decision, complete rolling exposure-date reconstruction or registration filing."
+      ]
+    },
+    {
+      "id": 2,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Recovery facts and restrictions require approved invoice/rule judgments; document purpose is not inferred from names."
+      ]
+    },
+    {
+      "id": 3,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Customs reconciliation and VAT engine remain separate; imported services need their own reviewed reverse-charge classification."
+      ]
+    },
+    {
+      "id": 4,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Evidence presence and consistency do not authenticate exports or establish all zero-rating conditions."
+      ]
+    },
+    {
+      "id": 5,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Field/arithmetic validation is bounded; OCR output requires human verification and document authenticity is not established."
+      ]
+    },
+    {
+      "id": 6,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Bridge operates on approved source controls and mappings; external return acceptance is not verified."
+      ]
+    },
+    {
+      "id": 7,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Typed property facts and unresolved-fact guard added; treatment remains an approved professional input, not an automated property-law decision."
+      ]
+    },
+    {
+      "id": 8,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied reviewed period totals are quantified separately; correction thresholds, discovery deadlines and legally permitted route remain professional review."
+      ]
+    },
+    {
+      "id": 9,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Uses approved financial run and tax rules; missing elections/classifications block complete computation."
+      ]
+    },
+    {
+      "id": 10,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Purpose, documentation and legal exclusions are reviewed inputs; no legal deduction is inferred from account names."
+      ]
+    },
+    {
+      "id": 11,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supported approved financing schedule only; special arrangements and supplied related-party facts need review."
+      ]
+    },
+    {
+      "id": 12,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing loss-lot utilization controls retained; unsupported ownership/continuity facts remain unresolved."
+      ]
+    },
+    {
+      "id": 13,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Current/prior revenue and exclusions require applicable approved rule/election; eligibility is not assumed from turnover alone."
+      ]
+    },
+    {
+      "id": 14,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Participation conditions remain documented professional judgments; dividend amounts alone do not establish exemption."
+      ]
+    },
+    {
+      "id": 15,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Approved member/ownership/period/policy data required; complex changes and pending elections remain unresolved."
+      ]
+    },
+    {
+      "id": 16,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supported relief conditions only; no autonomous restructuring advice or continuing-condition certification."
+      ]
+    },
+    {
+      "id": 17,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "QFZP is conditional on approved activity/substance/reporting evidence; no status certificate is issued."
+      ]
+    },
+    {
+      "id": 18,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Accounting segments and legal qualifying-income judgments remain distinct; disputed classifications require review."
+      ]
+    },
+    {
+      "id": 19,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Base de-minimis calculation supported; no automatic sensitivity optimization over every disputed transaction."
+      ]
+    },
+    {
+      "id": 20,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Declared/approved relationship registers are collected; inferred relationships require review and do not become legal related parties automatically."
+      ]
+    },
+    {
+      "id": 21,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied contracts, role evidence and market support only; no invented market salary benchmark."
+      ]
+    },
+    {
+      "id": 22,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No live licensed market feed is configured; use authorized supplied comparables and disclose coverage."
+      ]
+    },
+    {
+      "id": 23,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Documentation workstream/source reconciliation connected; completeness and applicable thresholds require specialist review."
+      ]
+    },
+    {
+      "id": 24,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing DMTT scope/inputs and supported calculation retained; safe harbours and special cases remain explicitly bounded."
+      ]
+    },
+    {
+      "id": 25,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Collected financial/prior-risk evidence supports a draft; audit risks and procedures require auditor approval."
+      ]
+    },
+    {
+      "id": 26,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing approved policy and reproducible sampling retained; objective and source population completeness are not inferred."
+      ]
+    },
+    {
+      "id": 27,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing deterministic analytics/local ML signals remain separate; absent user/timing metadata is not fabricated and no fraud conclusion is made."
+      ]
+    },
+    {
+      "id": 28,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supported IFRS revenue schedule only; full automated contract/delivery/return cut-off matching across every contract type remains incomplete."
+      ]
+    },
+    {
+      "id": 29,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Approved ageing/loss assumptions and supported ECL models only; no unsupported actuarial or collection forecast is invented."
+      ]
+    },
+    {
+      "id": 30,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supported supplied forecast/funding scenarios; covenant completeness and final going-concern assessment require professional review."
+      ]
+    },
+    {
+      "id": 31,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Shared approved lease engine; browser/source/calculation/draft path verified on a simple lease, not every modification/option scenario."
+      ]
+    },
+    {
+      "id": 32,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Employment regime and IFRS versus settlement basis must be supplied; alternative schemes and actuarial measurements remain bounded."
+      ]
+    },
+    {
+      "id": 33,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing costing/NRV/count bridge uses approved populations; source-system and physical inventory completeness are not established."
+      ]
+    },
+    {
+      "id": 34,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Register/depreciation controls supported; physical existence and all impairment assumptions remain reviewed evidence."
+      ]
+    },
+    {
+      "id": 35,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Approved relationships and disclosure schedules are collected; full automated narrative/commitment completeness is not guaranteed."
+      ]
+    },
+    {
+      "id": 36,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing supported consolidation/intercompany engine retained; complex acquisitions/control/translation scenarios remain bounded."
+      ]
+    },
+    {
+      "id": 37,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing numeric statement controls supported; a complete semantic disclosure/standard-compliance opinion is not provided."
+      ]
+    },
+    {
+      "id": 38,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Structured findings and reviewed-source gate added; criteria, cause, effect and recommendations remain reviewer assertions."
+      ]
+    },
+    {
+      "id": 39,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing controlled bank/file reconciliation; no unconfigured live bank connection or authentication is claimed."
+      ]
+    },
+    {
+      "id": 40,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing duplicate/procurement/analytics flags require review; changes to bank details are not performed."
+      ]
+    },
+    {
+      "id": 41,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied identity/tax/bank-change evidence only; no live identity, tax authority or bank verification is claimed."
+      ]
+    },
+    {
+      "id": 42,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Existing payroll/WPS/bank file bridge; regime-specific legal correctness and source completeness need review."
+      ]
+    },
+    {
+      "id": 43,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Advance/receipt/performance evidence and VAT/IFRS treatment remain separately reviewed; receipt alone is not proof of earned revenue."
+      ]
+    },
+    {
+      "id": 44,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supported single-obligation project calculation; complex variations and multiple obligations require separate methodology."
+      ]
+    },
+    {
+      "id": 45,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "New monetary closing-rate arithmetic on supplied reviewed balances; automatic GL tie-out, realized FX and group presentation/CTA are outside this adapter."
+      ]
+    },
+    {
+      "id": 46,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": true,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Unified authorized GRC, tax-deadline and evidence-request calendar with snapshot invalidation. Applicability and legal due dates require adopted reviewed evidence; existing GRC preferences govern in-app reminders. No external notification delivery."
+      ]
+    },
+    {
+      "id": 47,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Economic ownership look-through is supported; full legal control/UBO determination and official filing verification are not provided."
+      ]
+    },
+    {
+      "id": 48,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": true,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Private onboarding cases and original attachments are stored separately from generic audit records and search. Access is limited to preparer and designated independent reviewer; clean evidence, current adopted policy, required facts and recorded review are enforced. External screening feeds, automatic legal applicability and regulatory reporting remain outside this workflow."
+      ]
+    },
+    {
+      "id": 49,
+      "status": "Blocked",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Official MD197/2026 notice found; original decision/effectivity adoption and complete current scope review remain pending. No certified/live ASP connection."
+      ]
+    },
+    {
+      "id": 50,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "existing native specialist source contract",
+        "draft_preview": "existing specialist workflow",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Bounded read-only overview plus explicit governed actions/readiness pack; no autonomous postings, filings, messages or all-engine source-change reruns."
+      ]
+    },
+    {
+      "id": 51,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Document facts support only a candidate disbursement; legal classification requires adopted rules.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 52,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Approved method inputs supplied by reviewer; annual method eligibility is not inferred.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 53,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Applicable elapsed-period and notification conditions must be evidenced, not inferred.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 54,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "VAT classification remains unresolved; retained cash is not automatically taxable revenue.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 55,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No free-zone equivalence or automatic designated-zone exemption conclusion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 56,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Membership facts require authority evidence; no automatic correction posting.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 57,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied line classifications and rates require professional adoption.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 58,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Tuition and ancillary eligibility is reviewed per line; no institution accreditation lookup.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 59,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied levy amount must cite the establishment/emirate rule; no universal levy rate.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 60,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reverse charge and purity/product scope require reviewed legal classification.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 61,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Bounded per-unit schedule only; price-based excise and official product registration not implemented.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 62,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Controlled reviewed imports; no automatic order ingestion or gateway certification.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 63,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No treaty/PE determination or automatic exemption election.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 64,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Per-source supplied attribution cap; no pooling/carryforward or treaty determination.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 65,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewer provides election adjustment; no unsupported transitional eligibility or market valuation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 66,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Asset-level reviewed movements only; no election submission or automatic realization classification.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 67,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Condition checklist does not confer transparency or authority approval.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 68,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Threshold and exclusions supplied by an approved policy; no automatic residency/legal classification.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 69,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Allocation fractions must sum to one per entity package; transparency not automatically determined.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 70,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No legal deadline inferred and no deregistration submission.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 71,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewer supplies field mappings; no complete authority return-schema validation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 72,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed sign convention uses liability-positive differences; no automatic asset/liability recognition judgment or offsetting.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 73,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No arm-length conclusion or licensed benchmarking lookup.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 74,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied contract rate only; no DEMPE/ownership legal conclusion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 75,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Simple interest/fee schedule; no compound rate, market comparables or implicit-support valuation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 76,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Cost-plus method only; VAT and tax effects are supplied reviewed assessments; output is unposted.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 77,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed joined candidates only; fuzzy global relationship discovery not implemented.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 78,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Per-segment allocation fractions must total one; adjustments supplied by reviewer, not market-derived.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 79,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Checks supplied roster only; no domestic-tax substitution or complete GloBE computation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 80,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed transition inputs only; no autonomous GloBE rate/recapture interpretation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 81,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Accounting implication is proposed from reviewed condition facts; professional classification required.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 82,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Tracks supplied dispatch evidence; this action never sends confirmations.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 83,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed matched population; no automatic complete search over unsupplied bank records.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 84,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Single reviewed expected-value scenario only; no legal advice or automatic recognition conclusion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 85,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied covenant definitions; debt classification requires independent review of rights and dates.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 86,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Provisional PPA bridge; no independent valuations or automatic bargain-purchase recognition.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 87,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Book-value equity bridge only; alternative policies need specialist implementation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 88,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Level annual cash-flow model with terminal value only; not an independent valuation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 89,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed movements; no automated IAS40 classification or external valuation assurance.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 90,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Proposed balances only; no retroactive posting or automatic refresh of every specialist schedule.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 91,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Per-line cumulative matching with supplied FX/tolerance; no automatic payment approval.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 92,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewer enters movements from count to reporting date; no physical existence assurance.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 93,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Balance and maturity exceptions; no live LC issuance or legal document compliance opinion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 94,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Restricted cash, guarantees and commitments remain separate; no netting or bank instruction.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 95,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Flags reviewed linked rows; no fraud conclusion or cross-platform identity graph.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 96,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Tests supplied access exports only; no live entitlement removal or identity provider access.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 97,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Read-only XLSX static scanner detects broken references, formula differences, hidden numeric inputs, hardcode candidates and traversable cycles. No Excel evaluation, macro execution or complete dynamic/named/structured-reference traversal.",
+        "Manual inspection schedule remains available for reviewed findings; original evidence is preserved.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 98,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied conflict candidates only; no whole-firm unauthorized data access or automatic clearance.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 99,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Actual file and misstatement checklist plus supplied reporting-issue schedule; no automatic opinion selection, qualified professional signing or completeness assurance over unsupplied legal/disclosure evidence.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 100,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Actual authorized file-population check reuses existing completion and misstatement services, adds stale-paper checks and invalidates when records/policies change. No automatic seal, retention execution or report signing.",
+        "Structured count schedule remains available for external file-index observations.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 101,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Deadline verification and notice extraction are reviewed inputs; no authority dispatch or deadline inference.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 102,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No authority account connection; signed movement convention is liabilities-positive.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 103,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Draft only; scope/eligibility and current authority procedure require professional adoption.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 104,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No legal grounds determination or submission; verified deadlines supplied, never guessed.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 105,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Per-claim approved population only; no authority refund entitlement or live utilization ledger.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 106,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Enforces this adapter's readiness only; global mandate enforcement across external filing/connector actions remains unavailable.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 107,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No residence decision or prediction of authority acceptance; applicant-specific requirements are reviewer supplied.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 108,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No treaty rate/beneficial-owner conclusion; treaty jurisdictions and current article must be adopted explicitly.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 109,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Accounting capitalization and customs valuation remain distinct approved classifications; recoverable taxes excluded from supplied costs.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 110,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No customs guarantee cancellation or automatic deadline calculation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 111,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Shows both alternatives and the approved input treatment; no autonomous IFRS15 principal-agent decision.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 112,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Relative SSP method per supplied contract only; legal distinctness and recognition progress must be approved.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 113,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supports approved separate/prospective/cumulative alternatives; no automatic treatment election.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 114,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Single reviewed expected-value scenario; no unbounded automatic forecasts or constraint judgment.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 115,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Approved breakage only; VAT point/classification remains a separate verified workstream.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 116,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Flags proposed recognition exceptions; no delivery confirmation or automated legal control determination.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 117,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Assurance warranty expected-value model only; separate service obligations need revenue allocation, not provision blending.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 118,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Daily straight-line supplied service periods; complex modifications require separate case113 schedules.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 119,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No universal emirate/project escrow rule or bank release instruction.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 120,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed allocation fractions only; project-specific legal requirements must be adopted.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 121,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Solves a nonnegative periodic EIR for conventional positive cashflows only; no floating-rate, negative-yield or credit-impaired instrument model.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 122,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No automatic derecognition decision; quantitative threshold supplied under adopted accounting policy.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 123,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Component valuation is supplied; no autonomous debt/equity legal determination.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 124,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Simple supplied deliverable FX-forward model; no live market data, option valuation or credit adjustments.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 125,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Documentation exceptions only; no automatic hedge eligibility/effectiveness conclusion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 126,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reconciles supplied balances; classification remains reviewed rather than inferred from payment alone.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 127,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No automatic derecognition; approved accounting assessment drives proposed asset bridge.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 128,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Valuations/vesting estimates supplied; no option-pricing or employee-by-employee forfeiture forecast.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 129,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Approved cost-matching scenario only; no authority confirmation or autonomous reasonable-assurance judgment.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 130,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Annual constant-rate schedule and reviewed estimate movement only; no legal restoration assessment.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 131,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Evidence-driven checklist; majority voting alone never determines control.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 132,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Approved equity-method inputs only; no automatic significant-influence/joint-control classification or unrecognized-loss model.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 133,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Without-loss-of-control equity bridge only; loss-of-control transactions are blocked for specialist case134 review.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 134,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Provisional reviewed disposal gain only; no independent valuation or automatic discontinued-operations decision.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 135,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Nonmonetary index restatement only; full IAS29 net-monetary gain/loss, entire statements and translation remain unsupported.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 136,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed adjustments only; no automated semantic policy comparison.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 137,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed movement classifications only; does not derive a complete cashflow from unsupplied consolidated ledgers.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 138,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Financial candidate cap only; no legal solvency/distributability opinion or dividend release.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 139,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Signed reviewed corporate-action bridge; no registry update or cash transfer.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 140,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed realization/settlement assumptions only; no legal liquidation procedure or automatic reporting-basis decision.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 141,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed client allocation only; no live trust-account safeguarding certification.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 142,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Produces an application hold recommendation; actual bank/payment release system must consume it to enforce external holds.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 143,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Exact supplied identities and bid comparisons only; explainable investigation indicators, never misconduct findings.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 144,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Exact duplicate receipt matching only; no inferred VAT disallowance or external receipt authentication.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 145,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Authorized tokenized HR imports only; duplicate accounts are indicators, not ghost-employee conclusions.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 146,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied signed control totals only; no live ERP migration execution or proof of omitted unsupplied populations.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 147,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewer-supplied report facts; no authentication of assurance provider or automatic reliance conclusion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 148,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Draft representation matters only; no sending, signing or automatic assertion sufficiency conclusion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 149,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Gross and net amounts both retained; projections require documented support; no automatic audit opinion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 150,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Release-blocker assessment only; existing qualified report-release controls remain authoritative.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 151,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": true,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Scans up to 30 explicitly selected authorized UAE engagements; matches exact native rule versions or identical reviewed source content and reauthorizes each retained affected item. No fuzzy legal equivalence or automatic rule adoption.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 152,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed expected-value scenario only; no automatic tax acceptance probability or IFRIC23 accounting method selection.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 153,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Exact supplied codes only; a mismatch is a specialist review indicator, never an unlawfulness conclusion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 154,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Checks supplied period continuity/overlap and approvals; does not edit statutory calendars or infer authority permission.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 155,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Status is supplied evidence, not government acceptance; no automatic election submission or revocation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 156,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Evidence/cost reconciliation only; no automatic adequate-substance or QFZP conclusion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 157,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No registry lookup or automatic qualifying-income determination.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 158,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Per-supplied tax bucket only; no assumption that credits transfer between taxes or authority utilization ledger.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 159,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Creates a governed index/draft pack, not a new external sharing room or government disclosure.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 160,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Differences are shown separately; equality is not presumed and no legal treatment is inferred.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 161,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed weighted-expenditure inputs and simple day-count rate only; no automatic qualifying-asset judgment.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 162,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Proposed transfer only; ready-for-use and depreciation dates require approved evidence.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 163,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Straight-line component model only; estimate revisions and replacement classification remain reviewed.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 164,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Eligibility is an approved input, not inferred from project labels or developer time records.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 165,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Approved allocation fractions only; no automatic IAS38/cloud contract classification.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 166,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Condition indicators only; no lease schedule is produced before a separate approved identification judgment.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 167,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Relative-price allocation with conserved totals; practical expedients and component judgments are approved inputs.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 168,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": true,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Initial retained-rights calculation supports reviewed fair-value-based prepayment and excess-financing adjustments. Variable payments, alternative valuation bases and subsequent measurement require a separately qualified method.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 169,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Simple approved periodic finance/operating alternatives; no manufacturer/dealer lessor model or implicit-rate valuation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 170,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Lower-of measurement candidate only after supplied approved classification; no automatic eligibility determination.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 171,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed matched shipments only; advances remain separate from revenue and costs.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 172,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied booking joins only; no airline settlement connection or automatic gross/net revenue classification.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 173,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Rejections are separate follow-up items; no claim approval prediction or live insurer portal.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 174,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Authorized pseudonymous student control rows only; no student-system connection or automatic fee/tax policy.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 175,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Recipe/stock arithmetic is rules_baseline, not trained anomaly inference; unsupplied stock movements remain a limitation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 176,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed batch costs only; no automatic ERP costing run or full equivalent-unit model.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 177,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed quantities and deductions only; no independent laboratory or weighbridge authentication.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 178,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Deterministic variance ranking against supplied contextual baselines; not a trained model or misconduct finding.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 179,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed attributable expenses; capitalization/deferral of mobilization requires a separate approved policy.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 180,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Separates losses from supplied approved recovery; no netting, insurer acceptance claim or autonomous contingent-asset judgment.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 181,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Reviewed bucket forecast only; no guaranteed cash outcome or automatic collector/payment scheduling.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 182,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "No guaranteed cash savings; accounting estimates are kept separate from operational actions.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 183,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Rule-based hold recommendation only; no actual order release and no substitution of ML scores for approval.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 184,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Two-factor price/volume bridge; unsupported mix/timing/labor attribution remains an explicit residual.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 185,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied movement bridge only; no automatic cashflow classification or profit-quality opinion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 186,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Allocation-sensitive ranking only; no claim that allocated margins are independently verified segment results.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 187,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied normalized unit prices only; concentration and price indicators are rules, not trained inference.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 188,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Transparent scenario arithmetic, not a forecast; nonpositive contribution is reported as no finite break-even.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 189,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Simple contractual interest scenario only; no recommendation execution, reinvestment or bank instruction.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 190,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Approved supplied DAG blocks actual completion; no discovery of unsupplied ERP close tasks.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 191,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Numeric/date/name-mapping checks only; semantic legal translation requires a qualified reviewer.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 192,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Hash/reference indicators only; no definitive forgery/authenticity conclusion or forensic signature validation.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 193,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Support counts never establish sufficiency; conclusion remains human judgment.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 194,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Management completion is not treated as verified remediation; no automatic closure of the original finding.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 195,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Provided coverage universe only; risk ordering is rules_baseline and never trained inference by default.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 196,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Supplied coordination status only; no automatic professional reliance conclusion or external messaging.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 197,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Auditor review workflow only; no independent competence certification or valuation assurance.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 198,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Factual draft only; audit opinion and assurance conclusions are explicitly prohibited in the generated conclusion.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 199,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Engagement-specific financial diligence definitions only; no investment recommendation or unsupported normalized-earnings assurance.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    },
+    {
+      "id": 200,
+      "status": "Implemented with limitations",
+      "controls": {
+        "source_bindings": "approved-record field/value/version binding",
+        "draft_preview": "51\u2013200 eligible deterministic previews",
+        "cross_engagement_rule_scan": false,
+        "unified_calendar": false,
+        "off_market_initial_leaseback": false,
+        "private_case_documents": false,
+        "shared_code_freshness": "all 200 cases"
+      },
+      "remaining": [
+        "Draft variation proposal and approval/billing reconciliation only; no client communication or automatic fee entitlement.",
+        "Approved-record field bindings, version checks and eligible draft refresh are available. Unmapped facts, external completeness and professional adoption still require review."
+      ]
+    }
+  ]
+}

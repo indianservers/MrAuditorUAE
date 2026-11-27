@@ -720,7 +720,7 @@
     {
       "id": "E20",
       "responsibility": "Engagement, approval and evidence",
-      "implementation": "audit_execution; lineage; immutable versions and source ACL inheritance",
+      "implementation": "audit_execution; jurisdictions.ae.restricted_aml; lineage; immutable versions, private cases and source ACL inheritance",
       "state": "Partial",
       "meaning": "Existing bounded core plus connected adapters; not a standalone new microservice or blanket qualification",
       "advanced_cases": [

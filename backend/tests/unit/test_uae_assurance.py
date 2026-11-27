@@ -182,7 +182,7 @@ def test_close_dependency_checks_all_upstream_and_rejects_cycles():
     [
         (151, {"new_source_id": S}),
         (165, {"resource_control_supported": False}),
-        (168, {"proceeds": "2"}),
+        (168, {"proceeds": "3"}),
         (192, {"content_sha256": "bad"}),
         (178, {"distance_km": "0"}),
     ],

@@ -268,6 +268,9 @@ async def validate_body(db, ctx, eng, kind, body, record_id=None):
         )
     for source in data.sources:
         await source_record(db, ctx, eng, source)
+    if kind == "working-papers" and data.source_bindings:
+        from app.modules.jurisdictions.ae.source_bindings import resolve
+        await resolve(db, ctx, eng.id, data.model_dump(mode="json"))
     if kind.startswith("grc-"):
         from app.modules.grc.service import validate_body as validate_grc
 
@@ -483,6 +486,11 @@ async def create(db, ctx, eid, kind, data, request_id):
 
 async def update(db, ctx, eid, rid, data, request_id):
     obj = await get_record(db, ctx, eid, rid, mutable=True)
+    if obj.kind == "working-papers" and obj.body.get("source_bindings"):
+        def binding_keys(body):
+            return {(b["row_reference"],b["field"],str(b["source_id"]),tuple(b["path"])) for b in body.get("source_bindings",[])}
+        if not binding_keys(obj.body) <= binding_keys(data.body):
+            raise HTTPException(409, "Source bindings cannot be removed or reassigned; prepare a separately reviewed replacement")
     if obj.kind == "working-papers" and obj.body.get("factual_findings_only"):
         data.body["factual_findings_only"] = True
     if obj.kind == "working-papers" and obj.body.get("advanced_input"):

@@ -91,8 +91,17 @@ def validate(i, rows):
             and not (r["resource_control_supported"] and r["deliverables_reviewed"])
         ):
             raise ValueError("Asset allocation requires reviewed resource control and deliverables")
-        if i == 168 and r["proceeds"] != r["fair_value"]:
-            raise ValueError("Off-market sale-and-leaseback adjustments require a specialist model")
+        if i == 168:
+            financing = max(Z, r["proceeds"] - r["fair_value"])
+            retained = r["lease_liability"] - financing + max(Z, r["fair_value"] - r["proceeds"])
+            if (
+                r["fair_value"] <= Z
+                or r["lease_liability"] < financing
+                or retained > r["fair_value"]
+            ):
+                raise ValueError(
+                    "Reviewed market-adjusted retained rights must be between zero and fair value"
+                )
         if i == 163 and (r["residual"] > r["cost"] or r["life_months"] <= Z):
             raise ValueError("Component residual/life is invalid")
         if i == 165 and (r["service_months"] <= Z or r["consumed_months"] > r["service_months"]):
@@ -326,17 +335,27 @@ def evaluate(i, rows, precision, rounding):
             ]
             m["component_kind"] = "lease" if r["lease_component"] else "nonlease"
         elif i == 168:
-            if r["fair_value"] <= Z or r["lease_liability"] > r["fair_value"]:
+            financing = max(Z, r["proceeds"] - r["fair_value"])
+            prepayment = max(Z, r["fair_value"] - r["proceeds"])
+            adjusted_liability = r["lease_liability"] - financing
+            retained = adjusted_liability + prepayment
+            if r["fair_value"] <= Z or adjusted_liability < Z or retained > r["fair_value"]:
                 raise ValueError(
-                    "At-market leaseback model requires positive fair value and retained ratio <=1"
+                    "Reviewed market-adjusted retained rights must be between zero and fair value"
                 )
-            ratio = r["lease_liability"] / r["fair_value"]
+            ratio = retained / r["fair_value"]
             if r["sale_approved"] and r["market_terms_reviewed"]:
                 a.update(
+                    additional_financing=financing,
+                    lease_prepayment=prepayment,
+                    adjusted_lease_liability=adjusted_liability,
                     retained_right_asset=r["carrying"] * ratio,
                     recognized_transferred_gain=(r["fair_value"] - r["carrying"]) * (ONE - ratio),
                 )
                 diff("sale_price_market_difference", r["proceeds"] - r["fair_value"])
+                m["adjustment_basis"] = (
+                    "Reviewed fair value of sale consideration; contractual payment PV includes excess financing"
+                )
             else:
                 flag(True, "sale_leaseback_accounting_not_approved")
         elif i == 169:

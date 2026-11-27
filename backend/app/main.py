@@ -293,6 +293,8 @@ app.include_router(grc_ai_router, prefix="/api/v1")
 from app.api.v1.enterprise_ai import router as enterprise_ai_router  # noqa: E402
 
 app.include_router(enterprise_ai_router, prefix="/api/v1")
+from app.api.v1.restricted_aml import router as restricted_aml_router  # noqa: E402
+app.include_router(restricted_aml_router, prefix="/api/v1")
 
 from app.api.v1.platform_admin import router as platform_router  # noqa: E402
 

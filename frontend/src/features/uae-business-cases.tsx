@@ -6,6 +6,8 @@ import { Button, ErrorState } from "@/components/ui/primitives";
 import { BusinessEvidenceFacts as Facts } from "./business-evidence-facts";
 import { UAECalculationInputs } from "./uae-calculation-inputs";
 import { ConnectedTaxReview } from "./connected-tax-review";
+import { UAEComplianceCalendar } from "./uae-source-bindings";
+import { UAERestrictedAML } from "./uae-restricted-aml";
 import { UAEAdvancedInputs } from "./uae-advanced-inputs";
 import { UAEVATErrorInputs } from "./uae-vat-error-inputs";
 import styles from "./uae-business-cases.module.css";
@@ -520,6 +522,20 @@ export function UAEBusinessCases({ eid }: { eid: string }) {
               in the linked specialist module. Its existing background job,
               review, export and source-freshness controls apply.
             </p>
+          )}
+          {caseId === 46 && (
+            <UAEComplianceCalendar
+              eid={eid}
+              canRun={canRun}
+              onResult={setActionResult}
+            />
+          )}
+          {caseId === 48 && (
+            <UAERestrictedAML
+              key={`aml:${eid}`}
+              eid={eid}
+              sources={records.data?.items ?? []}
+            />
           )}
           {caseId === 50 && <ConnectedTaxReview eid={eid} />}
           <label>

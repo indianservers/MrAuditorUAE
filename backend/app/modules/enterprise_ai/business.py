@@ -11,17 +11,20 @@ from app.modules.audit_execution import service as audit
 from app.modules.audit_execution.models import AuditRecord
 from app.modules.audit_execution.schemas import RecordInput, Strict
 from app.modules.enterprise_ai.security import digest, scope, serial
-from app.modules.jurisdictions.ae.use_cases import CASES, MANIFEST
+from app.modules.jurisdictions.ae.use_cases import CASES, MANIFEST, implementation_sha256
 from app.modules.jurisdictions.workspace import resolved
 
 
 class Execute(Strict):
     action: Literal[
         "advanced-review",
+        "refresh-source-bindings",
         "rule-impact",
+        "firm-rule-impact",
         "inspect-provenance",
         "workbook-integrity",
         "file-readiness",
+        "compliance-calendar",
         "calculate",
         "registration-exposure",
         "historical-vat-errors",
@@ -118,9 +121,10 @@ async def inputs(db, ctx, eid, identifier, limit=20):
                 "status": obj.status,
                 "reference": obj.reference,
                 "advanced_case_id": (obj.body.get("advanced_input") or {}).get("use_case_id"),
+                "source_bindings_count": len(obj.body.get("source_bindings", [])),
             }
         )
-    if identifier >= 101:
+    if identifier >= 51:
         from app.modules.intelligence.models import IntelligenceEvent
         from app.modules.intelligence.service import current
 
@@ -145,6 +149,7 @@ async def inputs(db, ctx, eid, identifier, limit=20):
         "context_version": context["version"],
         "context_receipt": {
             "case_catalogue_sha256": digest(MANIFEST),
+            "shared_implementation_sha256": implementation_sha256(),
             "type": "jurisdiction",
             "id": str(eid),
             "country": "AE",
@@ -206,7 +211,7 @@ async def execute(db, ctx, eid, identifier, data: Execute, request_id):
     ):
         raise HTTPException(
             409,
-            "Restricted AML case-workpaper storage is required; generic drafts cannot copy this workstream into broader-access records",
+            "Use the restricted AML case workspace; generic drafts cannot copy private onboarding facts into broader-access records",
         )
     from app.modules.enterprise_ai.service import locked
     from app.modules.intelligence import service as intelligence
@@ -233,7 +238,33 @@ async def execute(db, ctx, eid, identifier, data: Execute, request_id):
         return audit.serialize(previous)
     dependencies = []
     contributors = {str(ctx.user_id)}
-    if data.action == "file-readiness":
+    if data.action == "refresh-source-bindings":
+        from app.modules.audit_execution.schemas import RecordPatch
+        from app.modules.jurisdictions.ae.source_bindings import resolve
+        if identifier < 51 or not data.record_id or set(data.payload) != {"version"}:
+            raise HTTPException(422, "Select a draft schedule and its expected version")
+        paper = await audit.get_record(db, ctx, eid, data.record_id, mutable=True)
+        if paper.kind != "working-papers" or (paper.body.get("advanced_input") or {}).get("use_case_id") != identifier or not paper.body.get("source_bindings"):
+            raise HTTPException(422, "Select a source-bound case-specific draft")
+        if paper.status not in {"IN_PROGRESS", "REVISED", "REVIEW_NOTES"}:
+            raise HTTPException(409, "Approved inputs are preserved; independently reopen or prepare a replacement")
+        schedule, bindings, receipts = await resolve(db, ctx, eid, paper.body, refresh=True)
+        clean = {k:v for k,v in paper.body.items() if k not in {"review_cycle", "review_stage", "review_approvers"}}
+        clean.update(advanced_input=schedule, source_bindings=bindings)
+        updated = await audit.update(db, ctx, eid, paper.id, RecordPatch.model_validate(dict(version=data.payload["version"], reference=paper.reference, title=paper.title, body=clean)), request_id)
+        output = dict(engine="approved-source-binding/1", record_id=updated["id"], version=updated["version"], source_bindings=receipts, approval="INDEPENDENT_REVIEW_REQUIRED", publication="NOT_POSTED_NOT_SENT_NOT_SUBMITTED")
+        dependencies.append({"type":"record", "id":updated["id"], "version":updated["version"]})
+    elif data.action == "compliance-calendar":
+        from datetime import date
+
+        from app.modules.jurisdictions.ae.compliance_calendar import assess as assess_calendar
+        class CalendarScope(Strict):
+            as_of: date
+        if identifier != 46 or data.record_id:
+            raise HTTPException(422, "Use case 46 and the authorized engagement calendar")
+        calendar_scope=CalendarScope.model_validate(data.payload)
+        output,dependencies=await assess_calendar(db,ctx,eid,calendar_scope.as_of)
+    elif data.action == "file-readiness":
         if identifier not in {99, 100} or data.payload or data.record_id:
             raise HTTPException(
                 422, "File-readiness uses the current authorized engagement population only"
@@ -312,8 +343,8 @@ async def execute(db, ctx, eid, identifier, data: Execute, request_id):
 
         await engagement_permissions(db, ctx, eid, "audit.evidence.review")
         output, dependencies = await assess_provenance(db, ctx, eid, data.record_id)
-    elif data.action == "rule-impact":
-        if identifier != 151 or not data.record_id or data.payload:
+    elif data.action in {"rule-impact", "firm-rule-impact"}:
+        if identifier != 151 or not data.record_id or (data.action == "rule-impact" and data.payload):
             raise HTTPException(422, "Select an independently approved rule-change input paper")
         from app.modules.enterprise_ai.security import source as approved_impact_source
         from app.modules.jurisdictions.ae.advanced import Schedule
@@ -332,7 +363,16 @@ async def execute(db, ctx, eid, identifier, data: Execute, request_id):
         }:
             item = await approved_impact_source(db, ctx, eid, uuid.UUID(rid))
             dependencies.append({"type": "record", "id": str(item.id), "version": item.version})
-        output = await assess_rule_impact(db, ctx, eid, plan)
+        if data.action == "firm-rule-impact":
+            class ImpactScope(Strict):
+                engagement_ids: list[uuid.UUID] = Field(min_length=1, max_length=30)
+            selected_scope = ImpactScope.model_validate(data.payload)
+            if len(set(selected_scope.engagement_ids)) != len(selected_scope.engagement_ids):
+                raise HTTPException(422, "Duplicate engagement scope")
+            from app.modules.jurisdictions.ae.rule_impact import assess_firm
+            output = await assess_firm(db, ctx, eid, plan, selected_scope.engagement_ids)
+        else:
+            output = await assess_rule_impact(db, ctx, eid, plan)
     elif data.action == "advanced-review":
         from app.modules.audit_execution.access import engagement_permissions
         from app.modules.enterprise_ai.security import source as approved_source
@@ -348,7 +388,9 @@ async def execute(db, ctx, eid, identifier, data: Execute, request_id):
         if proof.kind != "working-papers" or not proof.body.get("advanced_input"):
             raise HTTPException(422, "Approved structured schedule workpaper required")
         contributors.add(str(proof.prepared_by))
-        advanced_schedule = Schedule.model_validate(proof.body["advanced_input"])
+        from app.modules.jurisdictions.ae.source_bindings import resolve
+        bound, _, binding_receipts = await resolve(db, ctx, eid, proof.body)
+        advanced_schedule = Schedule.model_validate(bound)
         if advanced_schedule.use_case_id != identifier:
             raise HTTPException(422, "Schedule belongs to a different use case")
         from app.db.models.platform import FinancialPeriod
@@ -373,6 +415,7 @@ async def execute(db, ctx, eid, identifier, data: Execute, request_id):
                 await engagement_permissions(db, ctx, eid, permission)
         for source_id in {
             str(proof.id),
+            *(str(b["source_id"]) for b in proof.body.get("source_bindings", [])),
             str(advanced_schedule.policy.source_id),
             *(r["evidence_id"] for r in advanced_schedule.rows),
             *(
@@ -398,6 +441,7 @@ async def execute(db, ctx, eid, identifier, data: Execute, request_id):
         output = {
             "engine": "uae-advanced-schedules",
             "results": calculate(advanced_schedule),
+            "source_bindings": binding_receipts,
             "entity_id": str(eng.entity_id),
             "period_id": str(eng.period_id) if eng.period_id else None,
             "input_record_id": str(proof.id),
@@ -729,6 +773,7 @@ async def execute(db, ctx, eid, identifier, data: Execute, request_id):
             "idempotency_key": data.idempotency_key,
             "request_sha256": fingerprint,
             "case_catalogue_sha256": digest(MANIFEST),
+            "shared_implementation_sha256": implementation_sha256(),
             "advanced_contract_sha256": advanced_contract_digest,
             "output": serial(output),
             "execution_mode": "governed_draft_creation"

@@ -27,6 +27,7 @@ def contract_sha256():
         here.with_name("assurance_specs.py"),
         here.with_name("rule_impact.py"),
         here.with_name("provenance.py"),
+        here.with_name("source_bindings.py"),
         here.parents[2] / "ifrs/schedule_math.py",
         here.parents[2] / "audit_analytics/workbooks.py",
     ]

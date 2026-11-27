@@ -107,7 +107,7 @@ RAW = {
         "Sale-and-leaseback bridge",
         "carrying:n fair_value:n proceeds:n lease_liability:n sale_approved:b market_terms_reviewed:b",
         "sale leaseback valuation rights judgment",
-        "At-market retained-rights model only; off-market adjustments and full IFRS16 subsequent measurement require specialist extension.",
+        "Fair-value-based initial retained-rights model includes below-market prepayment and above-market financing. Contractual payment PV includes excess financing; variable payments, alternative valuation bases and subsequent measurement require specialist review.",
     ),
     169: (
         "Lessor income and receivable movement",

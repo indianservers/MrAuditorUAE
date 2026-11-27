@@ -108,7 +108,7 @@ async def business_cases(eid: uuid.UUID, db: DB, ctx: Actor):
     return {
         "legal_source_register": sources,
         "country": "AE",
-        "version": "mr-auditor-uae/4",
+        "version": "mr-auditor-uae/5",
         "engine_connections": ENGINE_TOOLS,
         "inference_modes": [
             "trained_model",
@@ -138,6 +138,7 @@ async def business_advanced_contract(eid: uuid.UUID, identifier: int, db: DB, ct
 
     from app.modules.enterprise_ai.business import case_scope
     from app.modules.jurisdictions.ae.advanced import ROW_MODELS, Schedule
+    from app.modules.jurisdictions.ae.source_bindings import SourceBinding
     from app.modules.jurisdictions.ae.advanced_specs import spec
 
     await case_scope(db, ctx, eid, identifier)
@@ -150,6 +151,8 @@ async def business_advanced_contract(eid: uuid.UUID, identifier: int, db: DB, ct
         "schedule_schema": Schedule.model_json_schema(),
         "row_schema": ROW_MODELS[identifier].model_json_schema(),
         "execution_action": "advanced-review",
+        "source_binding_schema": SourceBinding.model_json_schema(),
+        "source_refresh_action": "refresh-source-bindings",
         "input_kind": "working-papers",
         "independent_approval_required": True,
     }

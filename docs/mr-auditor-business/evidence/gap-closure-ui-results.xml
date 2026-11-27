@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="13" failures="0" errors="0" time="1.7995869">
+    <testsuite name="tests/enterprise-ai.test.tsx" timestamp="2026-11-04T05:52:56.464Z" hostname="DESKTOP-B3SR465" tests="1" failures="0" errors="0" skipped="0" time="0.201837">
+        <testcase classname="tests/enterprise-ai.test.tsx" name="enterprise investigation entry &gt; includes the UAE workflows alongside distinct investigation workspaces and requires engagement selection" time="0.198278">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/uae-advanced-inputs.test.tsx" timestamp="2026-11-04T05:52:56.467Z" hostname="DESKTOP-B3SR465" tests="5" failures="0" errors="0" skipped="0" time="0.481723">
+        <testcase classname="tests/uae-advanced-inputs.test.tsx" name="Advanced typed inputs &gt; shows contextual facts, preserves unresolved booleans and excludes unapproved sources" time="0.2727842">
+        </testcase>
+        <testcase classname="tests/uae-advanced-inputs.test.tsx" name="Advanced typed inputs &gt; runs only the selected approved input and sends no rate/value overrides" time="0.0587369">
+        </testcase>
+        <testcase classname="tests/uae-advanced-inputs.test.tsx" name="Advanced typed inputs &gt; requires preparation permission and keeps workbook inspection separate" time="0.0326614">
+        </testcase>
+        <testcase classname="tests/uae-advanced-inputs.test.tsx" name="Continuation framework and structured cashflows &gt; requires an explicit framework and offers typed cashflow and source editors" time="0.0704845">
+        </testcase>
+        <testcase classname="tests/uae-advanced-inputs.test.tsx" name="Assurance source and dependency editors &gt; exposes source lists without treating them as trained inference" time="0.0404003">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/uae-business-cases.test.tsx" timestamp="2026-11-04T05:52:56.469Z" hostname="DESKTOP-B3SR465" tests="3" failures="0" errors="0" skipped="0" time="0.4182342">
+        <testcase classname="tests/uae-business-cases.test.tsx" name="UAE business workflow entry &gt; shows actual scoped records and required facts without a compliance badge" time="0.3038805">
+        </testcase>
+        <testcase classname="tests/uae-business-cases.test.tsx" name="UAE business workflow entry &gt; invokes the governed action with an approved input, never a posting endpoint" time="0.0744016">
+        </testcase>
+        <testcase classname="tests/uae-business-cases.test.tsx" name="UAE business workflow entry &gt; disables actions without permission" time="0.0361418">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/uae-restricted-aml.test.tsx" timestamp="2026-11-04T05:52:56.470Z" hostname="DESKTOP-B3SR465" tests="2" failures="0" errors="0" skipped="0" time="0.3490781">
+        <testcase classname="tests/uae-restricted-aml.test.tsx" name="Private UAE onboarding &gt; collects explicit private scope and facts through the restricted API" time="0.3309389">
+        </testcase>
+        <testcase classname="tests/uae-restricted-aml.test.tsx" name="Private UAE onboarding &gt; hides the private workspace when access is revoked" time="0.0138715">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/uae-source-bindings.test.tsx" timestamp="2026-11-04T05:52:56.471Z" hostname="DESKTOP-B3SR465" tests="2" failures="0" errors="0" skipped="0" time="0.3487146">
+        <testcase classname="tests/uae-source-bindings.test.tsx" name="Approved source field mapping &gt; retains a field path and approved version and disables revoked sources" time="0.2987499">
+        </testcase>
+        <testcase classname="tests/uae-source-bindings.test.tsx" name="Approved source field mapping &gt; builds an explicit-date UAE calendar through the typed action" time="0.0465652">
+        </testcase>
+    </testsuite>
+</testsuites>

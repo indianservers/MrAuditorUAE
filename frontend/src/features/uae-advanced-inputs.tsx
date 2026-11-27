@@ -1,6 +1,11 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import {
+  UAESourceBindings,
+  UAEFirmImpact,
+  type FieldBinding,
+} from "./uae-source-bindings";
 import { useAction, useCan } from "@/hooks/use-api";
 import { Button, ErrorState } from "@/components/ui/primitives";
 type Contract = {
@@ -16,6 +21,8 @@ type Source = {
   title: string;
   status: string;
   advanced_case_id?: number | null;
+  version?: number;
+  source_bindings_count?: number;
 };
 export function UAEAdvancedInputs({
   eid,
@@ -33,6 +40,9 @@ export function UAEAdvancedInputs({
   onSaved: () => void;
 }) {
   const action = useAction<Record<string, unknown>>();
+  const [bindings, setBindings] = useState<FieldBinding[]>([]);
+  const [showBindings, setShowBindings] = useState(false);
+  const [refreshId, setRefreshId] = useState("");
   const canPrepare = useCan("workingpaper.create"),
     canRun = useCan("ai.workflow.run");
   const [rows, setRows] = useState<Record<string, string>[]>([{}]);
@@ -93,6 +103,7 @@ export function UAEAdvancedInputs({
       const ids = [
         ...new Set([
           policy.source_id,
+          ...bindings.map((b) => b.source_id),
           ...linkedEvidence,
           ...rows.map((r) => r.evidence_id),
           ...rows.flatMap((r) =>
@@ -118,6 +129,7 @@ export function UAEAdvancedInputs({
               conclusion:
                 "Unreviewed input schedule; independent approval required before execution.",
               sources: ids.map((id) => ({ kind: "record", id })),
+              source_bindings: bindings,
               advanced_input: {
                 use_case_id: caseId,
                 ...(caseId >= 101
@@ -237,6 +249,97 @@ export function UAEAdvancedInputs({
   return (
     <section aria-label="Structured review schedule">
       <h3>{contract.name}</h3>
+      <Button onClick={() => setShowBindings((v) => !v)}>
+        Map approved source values
+      </Button>
+      {showBindings && (
+        <UAESourceBindings
+          eid={eid}
+          caseId={caseId}
+          rows={rows}
+          fields={contract.fields}
+          sources={sources}
+          onBind={(binding, value) => {
+            setBindings((old) => [
+              ...old.filter(
+                (b) =>
+                  !(
+                    b.row_reference === binding.row_reference &&
+                    b.field === binding.field
+                  ),
+              ),
+              binding,
+            ]);
+            const index = rows.findIndex(
+              (r) => r.reference === binding.row_reference,
+            );
+            if (index >= 0)
+              setRow(
+                index,
+                binding.field,
+                value === null
+                  ? ""
+                  : typeof value === "object"
+                    ? JSON.stringify(value)
+                    : String(value),
+              );
+          }}
+        />
+      )}
+      {!!bindings.length && (
+        <p>
+          {bindings.length} fields linked to approved source versions. Their
+          values will be checked again by the backend.
+        </p>
+      )}
+      <label>
+        Source-linked draft to refresh
+        <select
+          value={refreshId}
+          onChange={(e) => setRefreshId(e.target.value)}
+        >
+          <option value="">Select an eligible draft</option>
+          {sources
+            .filter(
+              (s) =>
+                s.advanced_case_id === caseId &&
+                !!s.source_bindings_count &&
+                ["IN_PROGRESS", "REVISED", "REVIEW_NOTES"].includes(s.status),
+            )
+            .map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.reference}
+              </option>
+            ))}
+        </select>
+      </label>
+      <Button
+        disabled={!canPrepare || !canRun || !refreshId || action.isPending}
+        onClick={async () => {
+          setError(undefined);
+          try {
+            const source = sources.find((s) => s.id === refreshId);
+            const result = await action.mutateAsync({
+              path: `ai/engagements/${eid}/use-cases/${caseId}/actions`,
+              body: {
+                action: "refresh-source-bindings",
+                record_id: refreshId,
+                idempotency_key: crypto.randomUUID(),
+                payload: { version: source?.version },
+              },
+            });
+            onResult(result);
+            onSaved();
+          } catch (e) {
+            setError(
+              e instanceof Error ? e : new Error("Source refresh rejected"),
+            );
+          }
+        }}
+      >
+        Refresh draft from approved sources
+      </Button>
+
       {[99, 100].includes(caseId) && (
         <>
           <Button
@@ -592,6 +695,14 @@ export function UAEAdvancedInputs({
         >
           Assess verified rule dependencies
         </Button>
+      )}
+      {caseId === 151 && (
+        <UAEFirmImpact
+          eid={eid}
+          inputId={inputId}
+          canRun={canRun}
+          onResult={onResult}
+        />
       )}
       {error && <ErrorState error={error} />}
     </section>

@@ -1786,7 +1786,7 @@
         "type": "object"
       },
       "approved_input_action": "advanced-review",
-      "limitations": "At-market retained-rights model only; off-market adjustments and full IFRS16 subsequent measurement require specialist extension."
+      "limitations": "Fair-value-based initial retained-rights model includes below-market prepayment and above-market financing. Contractual payment PV includes excess financing; variable payments, alternative valuation bases and subsequent measurement require specialist review."
     },
     {
       "id": 169,

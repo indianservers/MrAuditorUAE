@@ -118,12 +118,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 11239,
+                  "duration": 11399,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-10-24T23:09:37.392Z",
+                  "startTime": "2026-11-04T06:21:42.364Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -152,12 +152,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7788,
+                  "duration": 14378,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-10-24T23:09:48.730Z",
+                  "startTime": "2026-11-04T06:21:53.971Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -186,12 +186,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10785,
+                  "duration": 18360,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-10-24T23:09:56.526Z",
+                  "startTime": "2026-11-04T06:22:08.369Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -220,12 +220,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5635,
+                  "duration": 9230,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-10-24T23:10:07.323Z",
+                  "startTime": "2026-11-04T06:22:26.744Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -237,15 +237,83 @@
           "file": "uae-business-cases.spec.ts",
           "line": 349,
           "column": 1
+        },
+        {
+          "title": "source mapping saves governed values and displays a provisional calculation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-04T06:22:35.987Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d54cedaddd130f85f49-6309a81b3ad0b9989f96",
+          "file": "uae-business-cases.spec.ts",
+          "line": 421,
+          "column": 1
+        },
+        {
+          "title": "private AML onboarding creates a restricted draft outside generic workpapers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5360,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-04T06:22:40.316Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d54cedaddd130f85f49-f999c7371762d0b7a873",
+          "file": "uae-business-cases.spec.ts",
+          "line": 543,
+          "column": 1
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-10-24T23:09:36.910Z",
-    "duration": 36132.757999999994,
-    "expected": 4,
+    "startTime": "2026-11-04T06:21:41.393Z",
+    "duration": 64688.822,
+    "expected": 6,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

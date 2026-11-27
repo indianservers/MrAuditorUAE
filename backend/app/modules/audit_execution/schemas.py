@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.modules.audit_execution.catalogue import ASSERTIONS
+from app.modules.jurisdictions.ae.source_bindings import SourceBinding
 from app.modules.regulatory.workpaper_report_scope import WorkpaperReportScope, validate_bindings
 
 
@@ -147,7 +148,10 @@ class Section(Strict):
     text: str = Field(max_length=12000)
 
 
+
+
 class WorkingPaper(Body):
+    source_bindings: list[SourceBinding] = Field(default_factory=list, max_length=1000)
     report_requirement_scope: WorkpaperReportScope | None = None
 
     @model_validator(mode="after")
@@ -166,6 +170,8 @@ class WorkingPaper(Body):
             from app.modules.jurisdictions.ae.advanced import Schedule
 
             schedule = Schedule.model_validate(self.advanced_input)
+            if not {str(b.source_id) for b in self.source_bindings} <= {str(s.id) for s in self.sources if s.kind == "record"}:
+                raise ValueError("Every source binding requires a protected source link")
             linked = {str(s.id) for s in self.sources if s.kind == "record"}
             required = {str(schedule.policy.source_id), *(r["evidence_id"] for r in schedule.rows)}
             required.update(
@@ -192,6 +198,8 @@ class WorkingPaper(Body):
                 self.factual_findings_only = True
             self.advanced_input = schedule.model_dump(mode="json")
             self.inherit_source_permissions = True
+        if self.source_bindings and self.advanced_input is None:
+            raise ValueError("Field bindings require a structured schedule")
         if self.factual_findings_only:
             self.conclusion = "Agreed-upon procedures factual findings only; no audit opinion or assurance conclusion."
         return self
